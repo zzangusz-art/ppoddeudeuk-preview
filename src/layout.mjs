@@ -72,6 +72,7 @@ export function page(meta, u, body) {
 ${keywords.length ? `<meta name="keywords" content="${esc(keywords.join(', '))}">` : ''}
 <meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="뽀드득 블로그" href="${SITE.url}rss.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${SITE.name}">
 <meta property="og:locale" content="ko_KR">

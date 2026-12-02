@@ -200,6 +200,8 @@ ${FAQ.map(f => `### ${f.q}\n${f.a}`).join('\n\n')}
 write('llms.txt', llms + (POSTS.length ? `\n## 블로그(최근 글)\n${POSTS.slice(0, 30).map(p => `- [${p.title}](${SITE.url}blog/${p.slug}/): ${p.description}`).join('\n')}\n` : ''));
 // RSS(네이버 서치어드바이저 제출용)
 const xe = s => String(s).replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
+// IndexNow 키 파일(네이버·Bing 등이 키 소유를 확인) — 운영 빌드에만
+if (!PREVIEW && SITE.indexNowKey) write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${xe(D.BLOG.name)}</title><link>${SITE.url}blog/</link><description>${xe(D.BLOG.lead)}</description><language>ko</language>\n${POSTS.slice(0, 50).map(p => `<item><title>${xe(p.title)}</title><link>${SITE.url}blog/${p.slug}/</link><guid>${SITE.url}blog/${p.slug}/</guid><description>${xe(p.description)}</description><category>${xe(p.category)}</category><pubDate>${new Date(`${p.date}T${p.time || '09:00'}:00+09:00`).toUTCString()}</pubDate></item>`).join('\n')}\n</channel></rss>\n`);
 if (!PREVIEW && opt('--cname')) write('CNAME', opt('--cname') + '\n');
 
