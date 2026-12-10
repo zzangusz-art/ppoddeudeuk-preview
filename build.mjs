@@ -104,7 +104,7 @@ emit({ out: 'rates/lift/index.html', section: 'rates', pri: '0.9', crumbs: [['�
   keywords: ['용평 리프트권 할인', '알펜시아 리프트권 할인', '용평 리프트권 가격', '모나 용평 리프트권'],
   body: u => P.lift(u) });
 emit({ out: 'rates/rental/index.html', section: 'rates', pri: '0.9', crumbs: [['홈', ''], ['요금안내', 'rates/lift/'], ['렌탈 요금', 'rates/rental/']], faq: faqOf('rental'),
-  title: `용평·알펜시아 렌탈 요금 ${SITE.season} | 뽀드득`, description: `100% 새제품 장비·의류. 용평 4시간권 예약할인가 초급자 스키·보드 ${won(rp(RENTALS[0].data, 'gear', /초급/)?.[1] || 0)}, 중급자 ${won(25000)}, 하이엔드·버튼 스텝온 ${won(40000)}~. 의류 ${won(20000)}~, 헬멧·고글·보호대 ${won(5000)}~. 알펜시아 요금표 포함.`,
+  title: `용평스키장·알펜시아 렌탈 요금 ${SITE.season} | 뽀드득`, description: `100% 새제품 장비·의류. 용평 4시간권 예약할인가 초급자 스키·보드 ${won(rp(RENTALS[0].data, 'gear', /초급/)?.[1] || 0)}, 중급자 ${won(25000)}, 하이엔드·버튼 스텝온 ${won(40000)}~. 의류 ${won(20000)}~, 헬멧·고글·보호대 ${won(5000)}~. 알펜시아 요금표 포함.`,
   keywords: ['용평스키장 렌탈 가격', '용평리조트 렌탈 요금', '알펜시아 렌탈 요금', '용평 스키복 렌탈', '어반그레이 렌탈', '용평 보드 렌탈'],
   body: u => P.rental(u) });
 

@@ -139,7 +139,7 @@ export function home(u, posts = []) {
   <div class="reveal">
     <p class="eyebrow">ABOUT PPODDEUDEUK</p>
     <h2 class="h2">뽀드득은 어떤 곳인가요?</h2>
-    <p class="answer-p"><strong>뽀드득은 강원 평창군 대관령면 올림픽로 238, 모나용평리조트와 알펜시아리조트 스키장 인근에 있는 스키·스노보드 렌탈샵입니다.</strong></p>
+    <p class="answer-p"><strong>뽀드득은 강원 평창군 대관령면 올림픽로 238, 용평리조트(모나 용평)·용평스키장과 알펜시아 스키장 인근에 있는 스키·스노보드 렌탈샵입니다.</strong></p>
     ${aboutPoints()}
     <ul class="facts">
       <li><b>리프트권</b><span>용평 4시간권 대인 ${won(LIFT_Y.rows[0].adult[0][0])} → ${LIFT_Y.seasons.map((s, i) => `${esc(s)} <em>${won(LIFT_Y.rows[0].adult[i][1])}</em>`).join(' · ')} <span class="tag33">1일 전 예약 ${esc(liftPctText(LIFT_Y))}</span>${LIFT_A && !LIFT_A.pending ? `<br>알펜시아 ${LIFT_A.flat ? '대인·소인 균일 ' : ''}<em>${won(Math.min(...LIFT_A.rows.map(r => r.adult[0][1]).filter(Boolean)))}</em>부터 <span class="tag33">1일 전 예약 ${esc(liftPctText(LIFT_A))}</span>` : ''}</span></li>
@@ -193,7 +193,7 @@ ${homeBlog(u, posts)}
   <div class="reveal"><div class="nf-hd"><h2 class="h3">공지사항</h2><a class="plus" href="${u('notice/')}" aria-label="공지사항 더 보기">+</a></div>
     <ul class="notice-list">${NOTICES.map(n => `<li><a href="${u('notice/#' + n.id)}"><span>${esc(n.title)}</span><time datetime="${n.date}">${kdate(n.date)}</time></a></li>`).join('')}</ul></div>
   <div class="reveal"><div class="nf-hd"><h2 class="h3">자주 묻는 질문</h2><a class="plus" href="${u('faq/')}" aria-label="자주 묻는 질문 더 보기">+</a></div>
-    ${faqList(FAQ.filter(f => f.pages.includes('home')).slice(0, 6))}</div>
+    ${faqList(FAQ.filter(f => f.pages.includes('home')).slice(0, 8))}</div>
 </div></section>
 
 <section class="main-contact" id="contact">
@@ -215,7 +215,7 @@ export function about(u) {
   return subHead(u, { eyebrow: 'ABOUT', title: '소개', lead: ABOUT.lead, bg: 'scene/lineup.webp', crumbs: [['뽀드득 안내', 'about/'], ['소개']] })
     + subTabs(u, [['소개', 'about/'], ['오시는 길', 'location/'], ['공지사항', 'notice/'], ['자주 묻는 질문', 'faq/']], 'about/')
     + `<section class="sec"><div class="wrap narrow">
-  ${answer('뽀드득은 어떤 곳인가요?', `<strong>뽀드득은 강원 평창군 대관령면 올림픽로 238, 모나용평리조트와 알펜시아리조트 스키장 인근에 있는 스키·스노보드 렌탈샵입니다.</strong> 25/26 시즌 겨울바라기에서 뽀드득으로 새롭게 단장했습니다.`)}
+  ${answer('뽀드득은 어떤 곳인가요?', `<strong>뽀드득은 강원 평창군 대관령면 올림픽로 238, 용평리조트(모나 용평)·용평스키장과 알펜시아 스키장 인근에 있는 스키·스노보드 렌탈샵입니다.</strong> 25/26 시즌 겨울바라기에서 뽀드득으로 새롭게 단장했습니다.`)}
   <div class="reveal">${aboutPoints()}</div>
   <div class="prose reveal">${ABOUT.paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
 </div></section>` + ctaBand(u);
