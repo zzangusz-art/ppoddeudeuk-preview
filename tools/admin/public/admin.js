@@ -102,7 +102,7 @@
     ['메인 화면', [['hero', '첫 화면(영상·사진)', 'cam'], ['homePhotos', '메인 소개 사진', 'photo'], ['rateCards', '메인 요금표 카드', 'won'], ['lessonVideos', '강습 영상', 'pen']]],
     ['운영 정보', [['instructors', '강사진', 'coach'], ['prices', '요금 관리', 'won'], ['popup', '팝업', 'pop'], ['site', '기본정보', 'info']]],
   ];
-  const OWNER_ONLY = ['blog'];   // 게시판 안에 있지만 관리자(세느루)에게만 보이는 메뉴
+  const OWNER_ONLY = ['blog'];   // 게시판 안에 있지만 총괄관리자에게만 보이는 메뉴
   const OWNER_NAV = [['tags', '추적 코드', 'code'], ['log', '작업 기록', 'log'], ['users', '계정 관리', 'users']];
   const route = () => location.hash.replace(/^#\/?/, '').split('?')[0].split('/');
   const badge = () => newCount ? `<span class="badge" data-newbadge>${newCount > 99 ? '99+' : newCount}</span>` : '<span class="badge" data-newbadge hidden></span>';
@@ -668,7 +668,7 @@
       <section class="card"><h2>처리 기록</h2><p class="h-sub">접수 상태·삭제·내려받기·로그인</p>${d.audit.length ? `<ul class="recent">${d.audit.map(a => `<li style="cursor:default"><span>${h(a.action)} ${h(a.target || '')}</span><span class="meta">${h(a.user)} · ${h(a.at.slice(5, 16))}</span></li>`).join('')}</ul>` : '<p class="help">기록 없음</p>'}</section></div>`;
   }
   async function users() {
-    const v = shell('계정 관리', { desc: '관리자(세느루)와 업체 담당자 계정입니다. 업체 계정은 추적 코드·작업 기록·계정 관리가 보이지 않습니다.' });
+    const v = shell('계정 관리', { desc: '총괄관리자와 업체 담당자 계정입니다. 업체 계정은 추적 코드·작업 기록·계정 관리가 보이지 않습니다.' });
     const d = await api('GET', '/api/admin/users');
     v.innerHTML = `${d.canWrite ? '' : '<div class="box warn">서버 볼륨(DATA_DIR)이 없어 계정을 바꿀 수 없습니다(읽기 전용).</div>'}
       <section class="card"><div style="overflow-x:auto"><table class="tbl utbl" style="display:table;white-space:nowrap"><thead><tr><th>아이디</th><th>이름</th><th>권한</th><th>만든 날</th><th></th></tr></thead><tbody>
