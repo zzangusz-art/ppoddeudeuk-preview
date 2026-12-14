@@ -10,7 +10,8 @@ import { ROLES, canWriteUsers, cookieHeader, hashPassword, loadUsers, login, new
 import { makeStore } from './store.mjs';
 import { summary as statsSummary, countEvent, countLead, clientIp, BOT_RE } from './stats.mjs';
 import * as DB from './db.mjs';
-import { DEFAULTS, GALLERY_CATS, FAQ_PAGES, isFresh } from '../../src/data.mjs';
+import { DEFAULTS, GALLERY_CATS, FAQ_PAGES, isFresh, SITE } from '../../src/data.mjs';
+import { pingIndexNow } from '../indexnow.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -32,7 +33,13 @@ if (store.rebuildNow) {
         return d && `${d} ${tm}` > mark && `${d} ${tm}` <= now;
       });
       mark = now;
-      if (due.length) { console.log(`예약 글 공개 시각 — 다시 빌드(${due.join(', ')})`); store.rebuildNow().catch(e => console.error('예약 글 빌드 실패', e.message)); }
+      if (due.length) {
+        console.log(`예약 글 공개 시각 — 다시 빌드(${due.join(', ')})`);
+        // 빌드 뒤 새 글 주소·블로그 목록·메인을 네이버·Bing에 알린다(작성 기준 v2 §5 색인 요청)
+        const urls = [...due.map(f => `${SITE.url}blog/${f.replace(/\.md$/, '')}/`), `${SITE.url}blog/`, SITE.url];
+        store.rebuildNow().then(() => pingIndexNow(urls)).then(r => r?.length && console.log('IndexNow 알림:', r.join(' · ')))
+          .catch(e => console.error('예약 글 빌드 실패', e.message));
+      }
     } catch (e) { console.error('예약 글 확인 실패', e.message); }
   };
   setTimeout(tick, 30e3).unref(); setInterval(tick, 5 * 60e3).unref();
