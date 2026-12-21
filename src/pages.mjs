@@ -481,12 +481,26 @@ export function blogIndex(u, posts) {
   <div class="pgrid" data-filter-grid="blog">${posts.map(p => postCard(u, p, 'gi', 'h2').replace('<article class="pcard', `<article data-cat="${esc(p.category)}" class="pcard`)).join('')}</div>` : '<div class="empty-card"><h2 class="h3">첫 글을 준비하고 있습니다</h2></div>'}
   </div></section>` + ctaBand(u);
 }
+/* 글 중간 예약 안내: 소제목 4개 이상이면 세 번째, 아니면 두 번째 소제목 앞(첫 소제목은 '한눈에 보기') — 클릭은 방문 집계 post_cta */
+const MID_CTA = {
+  '스키 강습': ['강습 일정이 정해졌다면', '날짜와 인원, 실력만 알려 주시면 맞는 강사와 시간을 안내해 드립니다. 장비 렌탈과 리프트권도 함께 맡기실 수 있습니다.', 'lesson/', '강습 요금 보기'],
+  '리프트권·요금': ['리프트권과 장비를 한 번에', '하루 전까지 예약하시면 리프트권 할인가로 렌탈과 함께 준비해 드립니다. 날짜와 스키장만 알려 주세요.', 'rates/lift/', '리프트권 할인 보기'],
+  '숙박·여행': ['여행 날짜가 정해졌다면', '도착 시간과 스키장, 인원만 알려 주시면 장비·리프트권·강습을 한 번에 견적 내 드립니다.', 'rates/rental/', '렌탈 요금 보기'],
+};
+const MID_DEF = ['장비 예약은 하루 전까지', '날짜와 스키장, 필요한 장비만 알려 주시면 예약가로 준비해 두고 견적을 안내해 드립니다.', 'rates/rental/', '렌탈 요금 보기'];
+function postMidCta(u, p) {
+  const [t, d, path, label] = MID_CTA[p.category] || MID_DEF;
+  const box = `<aside class="post-midcta" aria-label="예약 안내"><p><strong>${t}</strong> ${d}</p><p class="btns"><a class="btn btn-red btn-sm" href="${u('reserve/')}" data-cta="post_mid">${ICON.cal}예약하기</a><a class="btn btn-line btn-sm" href="${SITE.phoneHref}" data-cta="post_mid">${ICON.phone}${SITE.phone}</a><a class="btn btn-line btn-sm" href="${u(path)}" data-cta="post_mid">${label}</a></p></aside>`;
+  const n = p.toc.length >= 4 ? 3 : 2;
+  let i = 0;
+  return p.html.replace(/<h2 id="h-/g, m => (++i === n ? box + m : m));
+}
 export function blogPost(u, p, related) {
   return `<article class="post-wrap">` + subHead(u, { eyebrow: p.category, title: p.title, lead: p.description, bg: coverOf(p), crumbs: [['블로그', 'blog/'], [p.title]] }).replace(/<h1/, '<h1 itemprop="headline"')
   + `<div class="wrap post-grid"><div class="post-main">
     <p class="post-meta"><time datetime="${p.date}">${kdate(p.date)}</time> · ${esc(p.author || BLOG.author)} · ${p.minutes}분 읽기</p>
     ${p.toc.length > 2 ? `<nav class="toc" aria-label="목차"><b>목차</b><ol>${p.toc.map(t => `<li><a href="#${t.id}">${esc(t.t)}</a></li>`).join('')}</ol></nav>` : ''}
-    <div class="prose">${p.html}</div>
+    <div class="prose">${postMidCta(u, p)}</div>
     ${p.faq.length ? `<section class="post-faq"><h2 class="h3">자주 묻는 질문</h2>${faqList(p.faq, true)}</section>` : ''}
     ${(p.tags || []).length ? `<p class="post-tags">${p.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</p>` : ''}
   </div><aside class="post-aside"><div class="aside-card"><h2 class="h4">예약·문의</h2><p>날짜와 스키장, 필요한 장비만 알려 주시면 견적을 안내해 드립니다.</p><p class="btn-row"><a class="btn btn-red btn-sm" href="${u('reserve/')}">${ICON.cal}예약하기</a><a class="btn btn-line btn-sm" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a></p></div>

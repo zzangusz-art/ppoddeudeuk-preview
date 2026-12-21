@@ -626,7 +626,7 @@
 
   // ── 접속 통계
   const PAGE_NAMES = { '/': '메인', '/about/': '소개', '/location/': '오시는 길', '/notice/': '공지사항', '/faq/': '자주 묻는 질문', '/gallery/': '갤러리', '/secondhand/': '중고장터', '/rates/lift/': '리프트 요금', '/rates/rental/': '렌탈 요금', '/stay/tower/': '타워 콘도', '/stay/villa/': '빌라 콘도', '/stay/greenpia/': '그린피아 콘도', '/lesson/': '강습 요금', '/lesson/program/': '강습 프로그램', '/lesson/instructors/': '강사진', '/reserve/': '예약하기', '/quote/': '견적문의', '/privacy/': '개인정보처리방침' };
-  const EV_NAMES = { call_click: '전화 버튼', sms_click: '문자 버튼', map_click: '지도 열기', quick_open: '바로 문의 열기' };
+  const EV_NAMES = { call_click: '전화 버튼', sms_click: '문자 버튼', map_click: '지도 열기', quick_open: '바로 문의 열기', post_cta: '글 중간 예약 안내' };
   async function stats() {
     const days = +qs().get('d') || 30;
     const v = shell('접속 통계', { desc: '홈페이지 자체 집계입니다(쿠키·개인정보 없이 숫자만). 방문자는 하루 단위로 같은 사람을 한 번만 셉니다.', tool: `<div class="seg">${[7, 30, 90].map(n => `<a href="#/stats?d=${n}" class="${days === n ? 'on' : ''}">${n}일</a>`).join('')}</div>` });

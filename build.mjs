@@ -109,10 +109,13 @@ emit({ out: 'rates/rental/index.html', section: 'rates', pri: '0.9', crumbs: [['
   body: u => P.rental(u) });
 
 // ── 숙박 ──
+const sizeLabel = st => { const l = st.types.map(t => t.label); return l.every(x => /^\d+평$/.test(x)) ? l.map(x => x.replace('평', '')).join('·') + '평 ' : l.length === 1 && /^\d+타입$/.test(l[0]) ? l[0] + ' ' : ''; };
 for (const s of STAY) {
   const rooms = s.types.flatMap(t => t.rooms.map(r => r[1]));
   emit({ out: `stay/${s.slug}/index.html`, section: 'stay', pri: '0.5', crumbs: [['홈', ''], ['숙박안내', 'stay/tower/'], [s.name, `stay/${s.slug}/`]],
-    title: `${s.resort === '알펜시아' ? '' : s.resort + ' '}${s.name} 객실 안내 | 뽀드득`, description: `${s.lead} 객실 타입 ${rooms.join(', ')}. 객실 사진·구성·투숙인원·비품 안내. 숙박 문의 ${SITE.phone}.`,
+    // 검색어(서치콘솔: 「용평 타워콘도」「용평리조트 빌라콘도 41평」 등)에 맞춰 평형·투숙인원을 제목·설명에 넣는다
+    title: `${s.resort === '알펜시아' ? '' : s.resort + ' '}${s.name.replace(/(타워|빌라) 콘도$/, '$1콘도')} ${sizeLabel(s)}객실·인원 안내 | 뽀드득`,
+    description: `${s.resort === '알펜시아' ? '' : s.resort + ' '}${s.name} 객실별 투숙인원 — ${s.types.flatMap(t => t.rooms.map(r => `${r[1]} ${r[4] === '문의' ? '인원 문의' : r[4].replace(', ', '+')}`)).join(', ')}. 객실 사진·구성·비품 안내, 숙박 문의 ${SITE.phone}.`,
     body: u => P.stay(u, s) });
 }
 

@@ -207,6 +207,8 @@
     beacon({ e: 'pv', p: location.pathname, r: document.referrer, u: qs.get('utm_source') || '' });
   }
   document.addEventListener('click', e => {
+    const c = e.target.closest('[data-cta]');
+    if (c) { beacon({ e: 'post_cta' }); if (window.gtag) gtag('event', 'cta_click', { cta: c.dataset.cta }); }
     const a = e.target.closest('a[href^="tel:"], a[href^="sms:"], [data-drawer-open="quick"], a[href*="map.kakao"], a[href*="map.naver"]'); if (!a) return;
     const h = a.getAttribute('href') || '';
     beacon({ e: h.startsWith('tel:') ? 'call_click' : h.startsWith('sms:') ? 'sms_click' : /map\./.test(h) ? 'map_click' : 'quick_open' });

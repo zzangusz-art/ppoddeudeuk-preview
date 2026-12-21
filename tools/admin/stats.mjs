@@ -72,7 +72,7 @@ export function countBot(req) {
   } catch { /* 집계 실패가 페이지를 막지 않게 */ }
 }
 
-const EVENTS = new Set(['call_click', 'sms_click', 'map_click', 'quick_open']);
+const EVENTS = new Set(['call_click', 'sms_click', 'map_click', 'quick_open', 'post_cta']);
 const rate = new Map();
 // POST /api/t
 export function countEvent(req, body) {
