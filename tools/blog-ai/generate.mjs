@@ -91,7 +91,7 @@ const BANNED = [
 ];
 const NAMES = [];   // 다른 렌탈샵 상호(알게 되면 추가)
 const OK_LINK = /ppoddeudeuk\.co\.kr|yongpyong\.co\.kr|alpensiaresort\.co\.kr/;
-const PATHS = ['/', '/rates/lift/', '/rates/rental/', '/lesson/', '/lesson/program/', '/lesson/instructors/', '/reserve/', '/quote/', '/location/', '/faq/', '/about/', '/gallery/', '/stay/tower/', '/stay/villa/', '/stay/greenpia/', '/blog/'];
+const PATHS = ['/', '/rates/lift/', '/rates/rental/', '/lesson/', '/lesson/program/', '/lesson/instructors/', '/reserve/', '/quote/', '/location/', '/faq/', '/about/', '/gallery/', '/stay/tower/', '/stay/villa/', '/stay/greenpia/', '/alpensia/', '/blog/'];
 const bigrams = s => { const t = s.replace(/\s+/g, ''); const set = new Set(); for (let i = 0; i < t.length - 1; i++) set.add(t.slice(i, i + 2)); return set; };
 const sim = (a, b) => { const A = bigrams(a), B = bigrams(b); let n = 0; for (const x of A) if (B.has(x)) n++; return n / Math.max(1, Math.min(A.size, B.size)); };
 const kwNorm = k => String(k || '').split(/[,，]/).map(x => x.replace(/[\s·]/g, '').toLowerCase()).filter(Boolean);

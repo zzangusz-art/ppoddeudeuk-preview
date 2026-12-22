@@ -125,7 +125,7 @@ export function home(u, posts = []) {
   // 기존 홈페이지 메인 바로가기 6칸(원본 아이콘 main-nav1~6) · 요금표 카드 5장(원본 이미지 sec6-bg1~5) 그대로
   const quick = [['요금안내', 'rates/lift/'], ['강습안내', 'lesson/'], ['견적문의', 'quote/'], ['예약하기', 'reserve/'], ['갤러리', 'gallery/'], ['오시는 길', 'location/']];
   const rateLinks = ['rates/lift/#yongpyong', 'rates/lift/#alpensia', 'rates/rental/#yongpyong-gear', 'rates/rental/#yongpyong-wear', 'rates/rental/#yongpyong-safety'];
-  const steps = [['날짜·스키장 선택', '이용 날짜와 용평·알펜시아 중 스키장, 이용타임(1·2·3타임)을 고릅니다.'], ['렌탈·강습 선택', '스키·보드 장비, 의류, 강습 종목·인원·시간을 함께 고릅니다.'], ['확인 연락', '접수 내용을 확인해 전화나 문자로 안내드립니다. 리프트권은 이용 1일 전까지 예약해야 할인됩니다.']];
+  const steps = [['날짜·스키장 선택', '이용 날짜와 용평·알펜시아 중 스키장, 이용권(용평 4·6·8시간권, 알펜시아 1·2타임)을 고릅니다.'], ['렌탈·강습 선택', '스키·보드 장비, 의류, 강습 종목·인원·시간을 함께 고릅니다.'], ['확인 연락', '접수 내용을 확인해 전화나 문자로 안내드립니다. 리프트권은 이용 1일 전까지 예약해야 할인됩니다.']];
   return popupHtml(u) + `
 <section class="hero${HERO.mode === 'photo' && HERO.img ? ' is-photo' : ''}" data-hero>
   ${HERO.mode === 'photo' && HERO.img ? `<picture class="hero-pic">${HERO.imgM ? `<source media="(max-width: 760px)" srcset="${u('assets/img/' + HERO.imgM)}">` : ''}<img src="${u('assets/img/' + HERO.img)}" alt="${esc(HERO.alt || '뽀드득 용평 스키 렌탈샵')}" fetchpriority="high" decoding="async"></picture>` : `<picture class="hero-pic hero-poster"><source media="(max-width: 760px)" srcset="${u('assets/video/hero-poster-m.webp')}" type="image/webp"><source srcset="${u('assets/video/hero-poster.webp')}" type="image/webp"><img src="${u('assets/video/hero-poster.jpg')}" alt="" fetchpriority="high" decoding="async"></picture><video class="hero-v" muted playsinline loop autoplay preload="auto" data-src-slow="${u('assets/video/hero-1280.mp4')}?v=1120" aria-label="뽀드득 스키 영상: 슬로프를 내려오는 스키어들, 마지막에 뽀드득 로고"><source media="(max-width: 760px)" src="${u('assets/video/hero-m.mp4')}?v=1120" type="video/mp4"><source src="${u('assets/video/hero-1920.mp4')}" type="video/mp4"></video>`}
@@ -150,6 +150,14 @@ export function home(u, posts = []) {
     <a class="link-more" href="${u('about/')}">뽀드득 소개 보기 ${ICON.arrow}</a>
   </div>
   <div class="about-photos ap4 reveal">${HOME_PHOTOS.slice(0, 4).map((p, i) => `<button type="button" class="ap ap-${i}" data-lb="${u(`assets/img/${p.img}`)}" data-lb-group="home-store" data-lb-cap="${esc(p.title)}">${phImg(u, `assets/img/${p.img}`, `뽀드득 ${p.title}`, { sizes: '(max-width: 760px) 50vw, 22vw' })}</button>`).join('')}</div>
+</div></section>
+
+<section class="sec sec-tint home-shops" id="shops"><div class="wrap">
+  <div class="sec-hd reveal"><p class="eyebrow">RENTAL SHOP</p><h2 class="h2">용평렌탈샵·알펜시아렌탈샵, 한 매장에서</h2><p>뽀드득은 용평리조트(모나 용평)·용평스키장과 알펜시아 스키장 모두 차로 약 5분입니다. 스키장을 말씀해 주시면 그 이용권에 맞춘 요금으로 장비와 스키복을 준비해 둡니다.</p></div>
+  <div class="shop-cards">${(() => { const Ra = RENTALS.find(r => r.id === 'alpensia'), ry = RESORTS.find(r => r.id === 'yongpyong') || {}, ra = RESORTS.find(r => r.id === 'alpensia') || {}; return [
+    ['용평렌탈샵', '용평리조트·용평스키장', [`4·6·8시간권 이용 · 정설 ${esc(ry.grooming || '')}`, `초급자 스키·보드 4시간권 ${won(RENTAL_FROM)}부터(예약할인가)`, `리프트권 1일 전 예약 ${esc(liftPctText(LIFT_Y))} 할인`], [['렌탈 요금 보기', 'rates/rental/#yongpyong'], ['용평렌탈샵 고르는 기준', 'blog/yongpyong-rental-shop/']]],
+    ['알펜시아렌탈샵', '알펜시아리조트 스키장', [`1타임(오전·오후·야간)·2타임(주간·후야) · 정설 ${esc(ra.grooming || '')}`, `초급자 스키·보드 1타임 ${won(rp(Ra.data, 'gear', /초급/)?.[1] || 0)}부터(예약할인가)`, LIFT_A && !LIFT_A.pending ? `리프트권 대인·소인 같은 금액 ${won(LIFT_A.rows[0].adult[0][1])}부터(1일 전 예약)` : '리프트권은 전화로 안내'], [['알펜시아렌탈샵 안내', 'alpensia/'], ['알펜시아 렌탈 이용법', 'blog/alpensia-rental-shop/']]],
+  ].map(([t, s, li, links]) => `<article class="shop-card reveal"><h3>${t} <small>${s}</small></h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul><p class="shop-links">${links.map(([lt, h], i) => `<a class="btn ${i ? 'btn-line' : 'btn-red'} btn-sm" href="${u(h)}">${lt}</a>`).join('')}</p></article>`).join(''); })()}</div>
 </div></section>
 
 <section class="sec main-rates" id="rates">
@@ -268,7 +276,7 @@ export function secondhand(u) {
 }
 
 // ── 요금안내 ──
-const rateTabs = [['리프트 요금', 'rates/lift/'], ['렌탈 요금', 'rates/rental/']];
+const rateTabs = [['리프트 요금', 'rates/lift/'], ['렌탈 요금', 'rates/rental/'], ['알펜시아렌탈샵', 'alpensia/']];
 export function lift(u) {
   const Y = LIFT.find(l => l.id === 'yongpyong') || LIFT[0];
   return subHead(u, { eyebrow: 'LIFT', title: '리프트 요금', lead: `${SITE.season} 용평·알펜시아 리프트권 — 이용 1일 전까지 예약 시 특별할인가`, bg: 'scene/lineup.webp', crumbs: [['요금안내', 'rates/lift/'], ['리프트 요금']] })
@@ -308,6 +316,45 @@ export function rental(u) {
   ].map(([t, h, p, d]) => `<a class="jc" href="${h.startsWith('#') ? h : u(h)}">${phImg(u, 'assets/img/' + p, '', { sizes: '(max-width: 760px) 50vw, 270px' })}<span class="jc-t">${t} <small>${d}</small></span></a>`).join('')}</nav>
 </div></section>
 <section class="sec sec-tint"><div class="wrap narrow">${faqList(FAQ.filter(f => f.pages.includes('rental')), true)}</div></section>` + ctaBand(u);
+}
+
+// ── 알펜시아렌탈샵(검색어 「알펜시아렌탈샵」 전용 안내) — 요금·시간은 RENTALS·LIFT·RESORTS 데이터 그대로 ──
+export function alpensiaShop(u, posts = []) {
+  const R = RENTALS.find(r => r.id === 'alpensia'), A = LIFT_A, al = RESORTS.find(r => r.id === 'alpensia') || { times: [] };
+  const b1 = rp(R.data, 'gear', /초급/, 0), b2 = rp(R.data, 'gear', /초급/, 1);
+  const t1 = A && !A.pending ? A.rows.find(r => /오전/.test(r.time)) : null, t2 = A && !A.pending ? A.rows.find(r => /주간/.test(r.time)) : null;
+  const steps = [
+    ['하루 전까지 예약', `날짜·알펜시아·타임(1타임 또는 2타임)·인원·장비를 알려 주세요. 리프트권 특별할인가는 이용 1일 전까지 예약하신 분께 적용됩니다.`],
+    ['매장에서 피팅', '부츠를 먼저 신어 보고 바인딩을 맞춘 뒤, 스키복·헬멧·고글을 고릅니다. 아이와 오시면 아이 장비부터 맞춰 드립니다.'],
+    ['알펜시아로 이동', `매장(${esc(SITE.address.full)})에서 알펜시아 스키장까지 차로 약 5분입니다.`],
+    ['타고 나서 반납', `매장은 ${esc(SITE.hours)} 문을 열어 야간(${esc((al.times.flatMap(t => t.opts).find(o => o[0] === '야간') || [])[1] || '')})을 마친 뒤에도 반납하실 수 있습니다.`],
+  ];
+  return subHead(u, { eyebrow: 'ALPENSIA RENTAL', title: '알펜시아렌탈샵 뽀드득', lead: `알펜시아 스키장까지 차로 약 5분 · ${SITE.season} 장비·스키복 렌탈과 리프트권 할인을 한 곳에서`, bg: 'scene/spray.webp', crumbs: [['요금안내', 'rates/lift/'], ['알펜시아렌탈샵']] })
+    + subTabs(u, rateTabs, 'alpensia/')
+    + `<section class="sec"><div class="wrap">
+  ${answer('알펜시아렌탈샵 뽀드득은 어디에 있고, 얼마인가요?', `<strong>알펜시아렌탈샵 뽀드득은 ${esc(SITE.address.full)}에 있고 알펜시아 스키장까지 차로 약 5분입니다.</strong> ${SITE.season} 요금표 기준 프리미엄 초급자 스키·보드 렌탈은 1타임(오전·오후·야간) 예약할인가 ${won(b1?.[1] || 0)}, 2타임(주간·후야) ${won(b2?.[1] || 0)}${t1 ? `, 알펜시아 리프트권은 대인·소인 같은 금액으로 1타임 ${won(t1.adult[0][1])}, 2타임 ${won(t2.adult[0][1])}(이용 1일 전까지 예약)` : ''}입니다. 매장은 ${esc(SITE.hours)} 문을 엽니다.`)}
+  <ul class="facts alp-facts reveal">
+    <li><b>거리</b>알펜시아 스키장까지 차로 약 5분 · 용평리조트(모나 용평)도 약 5분</li>
+    <li><b>영업시간</b>${esc(SITE.hours)}</li>
+    <li><b>장비 렌탈</b>초급자 스키·보드 1타임 <em>${won(b1?.[1] || 0)}</em>부터(${SITE.season} 예약할인가)</li>
+    ${t1 ? `<li><b>리프트권</b>1타임 <em>${won(t1.adult[0][1])}</em> · 2타임 <em>${won(t2.adult[0][1])}</em> (대인·소인 동일, 1일 전 예약)</li>` : ''}
+    <li><b>문의</b><a href="${SITE.phoneHref}">${SITE.phone}</a></li>
+  </ul>
+  <h2 class="h3">알펜시아 렌탈은 이렇게 진행됩니다</h2>
+  <ol class="steps-row alp-steps">${steps.map(([t, d], i) => `<li class="reveal"><span class="st-no">STEP ${i + 1}</span><strong>${t}</strong><p>${d}</p></li>`).join('')}</ol>
+  <h2 class="h3">알펜시아 이용타임과 정설시간</h2>
+  <div class="tbl-wrap reveal"><table class="tbl tbl-time"><caption>알펜시아스키장 이용타임(${SITE.season})</caption><thead><tr><th scope="col">구분</th><th scope="col">이용 시간</th></tr></thead><tbody>
+  ${al.times.map(t => `<tr><th scope="row">${esc(t.name)}</th><td>${t.opts.map(([n, h]) => `${esc(n)} ${esc(h)}`).join(' · ')} 중 택1</td></tr>`).join('')}
+  <tr><th scope="row">정설시간</th><td>${esc(al.grooming || '')} (${esc(al.groomingNote || '')})</td></tr></tbody></table></div>
+  <div class="rate-block reveal" id="alpensia-rental"><h2 class="h3">${esc(R.title)} <span class="cond grey">요금표 기준 · 왼쪽 정상가, 오른쪽 예약할인가</span></h2>
+    <div class="only-pc">${rentalTable(R)}</div>
+    <div class="only-m">${R.data.groups.map(gr => `<h3 class="h4">${esc(gr.group)}</h3>${rentalCards(R, gr.key)}`).join('')}</div></div>
+  ${A && !A.pending ? `<div class="rate-block reveal" id="alpensia-lift"><h2 class="h3">${esc(A.title)} <span class="cond">${esc(A.cond)} 특별할인</span></h2><div class="only-pc">${liftTable(A)}</div><div class="only-m">${liftCards(A)}</div></div>` : ''}
+  <p class="note">요금은 ${SITE.season} 요금표 기준이며 리조트 사정에 따라 바뀔 수 있습니다. 예약 때 최종 금액을 안내드립니다. 용평리조트 요금은 <a href="${u('rates/rental/')}">렌탈 요금</a>·<a href="${u('rates/lift/')}">리프트 요금</a>에서 보실 수 있습니다.</p>
+  <p class="btn-row"><a class="btn btn-red" href="${u('reserve/')}">${ICON.cal}알펜시아 렌탈 예약하기</a><a class="btn btn-line" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a><a class="btn btn-line" href="${u('location/')}">오시는 길</a></p>
+</div></section>
+<section class="sec sec-tint"><div class="wrap narrow"><h2 class="h3">알펜시아렌탈샵 자주 묻는 질문</h2>${faqList(FAQ.filter(f => f.pages.includes('alpensia')), true)}</div></section>
+${posts.length ? `<section class="sec"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">알펜시아 이용 안내 글</h2><div class="pgrid">${posts.slice(0, 6).map(r => postCard(u, r)).join('')}</div></div></section>` : ''}` + ctaBand(u);
 }
 
 // ── 숙박안내 ──

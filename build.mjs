@@ -108,6 +108,15 @@ emit({ out: 'rates/rental/index.html', section: 'rates', pri: '0.9', crumbs: [['
   keywords: ['용평스키장 렌탈 가격', '용평리조트 렌탈 요금', '알펜시아 렌탈 요금', '용평 스키복 렌탈', '어반그레이 렌탈', '용평 보드 렌탈'],
   body: u => P.rental(u) });
 
+// ── 알펜시아렌탈샵(검색어 전용 안내) ──
+emit({ out: 'alpensia/index.html', section: 'rates', pri: '0.9', crumbs: [['홈', ''], ['요금안내', 'rates/lift/'], ['알펜시아렌탈샵', 'alpensia/']], faq: faqOf('alpensia'),
+  title: `알펜시아렌탈샵 뽀드득 | 알펜시아 스키장 5분, ${SITE.season} 요금`,
+  description: `알펜시아렌탈샵 뽀드득 — 알펜시아 스키장까지 차로 약 5분. ${SITE.season} 초급자 스키·보드 1타임 ${won(rp(RENTALS.find(r => r.id === 'alpensia').data, 'gear', /초급/)?.[1] || 0)}부터, 리프트권 1일 전 예약 특별할인, 야간 반납 가능(${SITE.hours}). ☎ ${SITE.phone}`,
+  keywords: ['알펜시아렌탈샵', '알펜시아 렌탈샵', '알펜시아 스키 렌탈', '알펜시아 렌탈 요금', '알펜시아리조트 렌탈샵', '알펜시아 스키복 렌탈'],
+  extra: [{ '@type': 'Service', '@id': SITE.url + 'alpensia/#service', name: '알펜시아 스키·보드 장비·의류 렌탈', serviceType: '스키 장비 렌탈', provider: { '@id': SITE.url + '#business' }, areaServed: { '@type': 'Place', name: '알펜시아리조트 스키장' },
+    offers: RENTALS.find(r => r.id === 'alpensia').data.groups.flatMap(g => g.items.filter(it => it.p[0] && it.p[0][1]).map(it => ({ '@type': 'Offer', name: `${it.name} (1타임)`, price: it.p[0][1], priceCurrency: 'KRW' }))) }],
+  body: u => P.alpensiaShop(u, POSTS.filter(p => /^alpensia-|yongpyong-vs-alpensia/.test(p.slug) && p.slug !== 'alpensia-condo' && p.slug !== 'alpensia-family-suite')) });
+
 // ── 숙박 ──
 const sizeLabel = st => { const l = st.types.map(t => t.label); return l.every(x => /^\d+평$/.test(x)) ? l.map(x => x.replace('평', '')).join('·') + '평 ' : l.length === 1 && /^\d+타입$/.test(l[0]) ? l[0] + ' ' : ''; };
 for (const s of STAY) {
