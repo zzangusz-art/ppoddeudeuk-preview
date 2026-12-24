@@ -74,7 +74,7 @@ ${keywords.length ? `<meta name="keywords" content="${esc(keywords.join(', '))}"
 <link rel="canonical" href="${url}">
 <link rel="alternate" type="application/rss+xml" title="뽀드득 블로그" href="${SITE.url}rss.xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${SITE.name}">
+<meta property="og:site_name" content="${SITE.siteName}">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">

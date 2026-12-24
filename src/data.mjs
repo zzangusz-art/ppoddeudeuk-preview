@@ -14,6 +14,7 @@ const ov = (k, def) => { D[k] = def; const o = OVERRIDES[k]; return o != null &&
 
 export const SITE = {
   name: '뽀드득',
+  siteName: '용평렌탈샵 뽀드득', // 검색 결과의 사이트 이름(og:site_name·WebSite.name) — 네이버·구글 결과에 대표 키워드가 함께 보이게
   nameEn: 'PPODDEUDEUK',
   alt: ['용평 뽀드득', '용평렌탈샵 뽀드득', '용평스키장렌탈샵 뽀드득', '용평리조트렌탈샵 뽀드득', '알펜시아렌탈샵 뽀드득', '뽀드득 렌탈샵', '겨울바라기', '겨울바라기 AC', '뽀드득 스키'],
   operator: '겨울바라기 AC',          // 2026-10-30 확약서 회사명

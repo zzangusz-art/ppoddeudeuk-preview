@@ -37,6 +37,11 @@ const V = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'asset
 
 const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
 const pages = [];
+// 사이트맵 lastmod: 페이지 내용(제목·설명·본문)이 바뀐 날짜. content/lastmod.json 에 해시와 날짜를 남겨 두고, 해시가 다르면 오늘 날짜로 바꾼다(네이버·구글이 바뀐 페이지를 다시 가져가게)
+const LM_FILE = path.join(ROOT, 'content/lastmod.json');
+const LM = (() => { try { return JSON.parse(fs.readFileSync(LM_FILE, 'utf8')); } catch { return {}; } })();
+const LM_TODAY = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
+const lastmodOf = (out, s) => { const h = crypto.createHash('sha1').update(s.replace(/\?v=[0-9a-f]{8}/g, '')).digest('hex').slice(0, 16); if (!LM[out] || LM[out].h !== h) LM[out] = { h, d: LM_TODAY }; return LM[out].d; };
 const nowKST = (() => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value])); return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour === '24' ? '00' : p.hour}:${p.minute}` }; })();
 const POSTS = loadPosts(path.join(ROOT, 'content/blog'), { R: '../../', now: process.env.BLOG_ALL === '1' ? null : nowKST });
 // 메인 키워드(2026-11-10 지정): 용평렌탈샵 · 용평리조트렌탈샵 · 용평스키장렌탈샵 · 알펜시아렌탈샵 · 용평스키장 렌탈
@@ -47,8 +52,10 @@ const faqOf = key => FAQ.filter(f => f.pages.includes(key));
 
 function emit({ out, title, description, body, section = '', pri = '0.7', type, crumbs, faq = [], extra = [], keywords = [], bodyClass = '', lastmod = '' }) {
   const url = pageUrl(out);
+  const html = body(makeUrl(out));
+  if (!lastmod) lastmod = lastmodOf(out, title + '\n' + description + '\n' + html);
   const schema = S.graph(S.business(), S.website(), S.webpage({ url, title, description, type }), crumbs ? bc(crumbs) : null, S.faqPage(faq, url), ...extra);
-  write(out, page({ title, description, url, schema, section, noindex: !!PREVIEW, v: V, bodyClass, track: !PREVIEW, keywords: [...new Set([...keywords, ...CORE])] }, makeUrl(out), body(makeUrl(out))));
+  write(out, page({ title, description, url, schema, section, noindex: !!PREVIEW, v: V, bodyClass, track: !PREVIEW, keywords: [...new Set([...keywords, ...CORE])] }, makeUrl(out), html));
   pages.push({ out, pri, lastmod });
 }
 
@@ -64,7 +71,7 @@ for (const p of POSTS) {
   const rel = POSTS.filter(x => x !== p && x.category === p.category).slice(0, 3);
   const url = SITE.url + `blog/${p.slug}/`, img = SITE.url + 'assets/img/og-logo.jpg';
   emit({ out: `blog/${p.slug}/index.html`, section: 'blog', pri: '0.6', type: 'WebPage', crumbs: [['홈', ''], ['블로그', 'blog/'], [p.title, `blog/${p.slug}/`]], faq: p.faq,
-    title: (p.title + ' | 뽀드득').length <= 30 ? `${p.title} | 뽀드득` : p.title, description: p.description, keywords: [p.keyword, ...(p.tags || [])].filter(Boolean), lastmod: p.date,
+    title: (p.title + ' | 뽀드득').length <= 30 ? `${p.title} | 뽀드득` : p.title, description: p.description, keywords: [p.keyword, ...(p.tags || [])].filter(Boolean),
     extra: [{ '@type': 'BlogPosting', '@id': url + '#post', headline: p.title, description: p.description, datePublished: `${p.date}T${p.time || '09:00'}:00+09:00`, dateModified: `${p.updated || p.date}T${p.time || '09:00'}:00+09:00`,
       author: { '@type': 'Organization', name: p.author || D.BLOG.author, url: SITE.url }, publisher: { '@id': SITE.url + '#business' }, mainEntityOfPage: url, image: img, keywords: [p.keyword, ...(p.tags || [])].filter(Boolean).join(', '), articleSection: p.category, inLanguage: 'ko-KR', wordCount: p.chars }],
     body: u => P.blogPost(u, p, rel.length ? rel : POSTS.filter(x => x !== p).slice(0, 3)) });
@@ -159,6 +166,7 @@ emit({ out: 'privacy/index.html', pri: '0.1', crumbs: [['홈', ''], ['개인정�
 }
 
 // ── sitemap · robots · llms ──
+try { fs.writeFileSync(LM_FILE, JSON.stringify(Object.fromEntries(Object.entries(LM).sort())).replace(/},"/g, '},\n"') + '\n'); } catch { /* 읽기 전용이면 넘어감 */ }
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `<url><loc>${pageUrl(p.out)}</loc><lastmod>${p.lastmod || SITE.asof}</lastmod><priority>${p.pri}</priority></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', PREVIEW ? 'User-agent: *\nDisallow: /\n'
   : ['# 검색엔진과 AI 검색·답변 엔진의 수집을 모두 허용합니다', 'User-agent: *', 'Allow: /', '',
@@ -214,7 +222,7 @@ write('llms.txt', llms + (POSTS.length ? `\n## 블로그(최근 글)\n${POSTS.sl
 const xe = s => String(s).replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
 // IndexNow 키 파일(네이버·Bing 등이 키 소유를 확인) — 운영 빌드에만
 if (!PREVIEW && SITE.indexNowKey) write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);
-write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${xe(D.BLOG.name)}</title><link>${SITE.url}blog/</link><description>${xe(D.BLOG.lead)}</description><language>ko</language>\n${POSTS.slice(0, 50).map(p => `<item><title>${xe(p.title)}</title><link>${SITE.url}blog/${p.slug}/</link><guid>${SITE.url}blog/${p.slug}/</guid><description>${xe(p.description)}</description><category>${xe(p.category)}</category><pubDate>${new Date(`${p.date}T${p.time || '09:00'}:00+09:00`).toUTCString()}</pubDate></item>`).join('\n')}\n</channel></rss>\n`);
+write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${xe(D.BLOG.name)}</title><link>${SITE.url}blog/</link><description>${xe(D.BLOG.lead)}</description><language>ko</language>\n${POSTS.map(p => `<item><title>${xe(p.title)}</title><link>${SITE.url}blog/${p.slug}/</link><guid>${SITE.url}blog/${p.slug}/</guid><description>${xe(p.description)}</description><category>${xe(p.category)}</category><pubDate>${new Date(`${p.date}T${p.time || '09:00'}:00+09:00`).toUTCString()}</pubDate></item>`).join('\n')}\n</channel></rss>\n`);
 if (!PREVIEW && opt('--cname')) write('CNAME', opt('--cname') + '\n');
 
 // ── 미리보기(GitHub Pages)용 데모 어드민: 서버가 없으니 화면만 시험용 데이터로 둘러보게(admin·bboski / 1234). 실제 서버(Railway)의 /admin 은 tools/admin 이 직접 내줌 ──

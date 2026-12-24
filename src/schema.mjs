@@ -40,7 +40,7 @@ export function business() {
     hasOfferCatalog: { '@type': 'OfferCatalog', name: `뽀드득 ${SITE.season} 요금`, itemListElement: offers },
   };
 }
-export const website = () => ({ '@type': 'WebSite', '@id': ID.site, url: SITE.url, name: SITE.name, alternateName: SITE.alt, inLanguage: 'ko-KR', publisher: { '@id': ID.org } });
+export const website = () => ({ '@type': 'WebSite', '@id': ID.site, url: SITE.url, name: SITE.siteName, alternateName: [SITE.name, ...SITE.alt.filter(a => a !== SITE.siteName)], inLanguage: 'ko-KR', publisher: { '@id': ID.org } });
 export const webpage = ({ url, title, description, type = 'WebPage', image }) => ({ '@type': type, '@id': url + '#webpage', url, name: title, description, inLanguage: 'ko-KR', isPartOf: { '@id': ID.site }, about: { '@id': ID.org }, dateModified: SITE.asof, ...(image ? { primaryImageOfPage: image } : {}) });
 export const breadcrumb = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })) });
 export const faqPage = (faqs, url) => faqs.length ? ({ '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) : null;
