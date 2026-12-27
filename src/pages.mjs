@@ -27,7 +27,7 @@ const answer = (q, a) => `<div class="answer reveal"><h2 class="answer-q">${esc(
 export const faqList = (faqs, openFirst = true, hl = 'h3') => `<div class="faq">${faqs.map((f, i) => `<details class="acc"${openFirst && i === 0 ? ' open' : ''}><summary><span class="q">Q</span><${hl}>${esc(f.q)}</${hl}>${ICON.chev}</summary><div class="acc-body"><p>${esc(f.a)}</p></div></details>`).join('')}</div>`;
 const ctaBand = u => `<section class="cta-band"><div class="wrap cta-in reveal">
   <div><h2>이용 날짜와 스키장만 알려 주세요</h2><p>리프트권·장비·의류·강습을 한 번에 견적 내 드립니다. 리프트권 할인은 이용 1일 전까지 예약이 필요합니다.</p></div>
-  <div class="cta-btns"><a class="btn btn-red btn-lg" href="${u('reserve/')}">${ICON.cal}예약하기</a><a class="btn btn-ghost btn-lg" href="${u('quote/')}">${ICON.doc}견적문의</a><a class="btn btn-ghost btn-lg" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a></div>
+  <div class="cta-btns"><a class="btn btn-red btn-lg" href="${u('reserve/')}">${ICON.cal}예약신청하기</a><a class="btn btn-ghost btn-lg" href="${u('quote/')}">${ICON.doc}견적문의</a><a class="btn btn-ghost btn-lg" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a></div>
 </div></section>`;
 
 // ── 요금표 ──
@@ -123,7 +123,7 @@ const popupHtml = u => {
 };
 export function home(u, posts = []) {
   // 기존 홈페이지 메인 바로가기 6칸(원본 아이콘 main-nav1~6) · 요금표 카드 5장(원본 이미지 sec6-bg1~5) 그대로
-  const quick = [['요금안내', 'rates/lift/'], ['강습안내', 'lesson/'], ['견적문의', 'quote/'], ['예약하기', 'reserve/'], ['갤러리', 'gallery/'], ['오시는 길', 'location/']];
+  const quick = [['요금안내', 'rates/lift/'], ['강습안내', 'lesson/'], ['견적문의', 'quote/'], ['예약신청하기', 'reserve/'], ['갤러리', 'gallery/'], ['오시는 길', 'location/']];
   const rateLinks = ['rates/lift/#yongpyong', 'rates/lift/#alpensia', 'rates/rental/#yongpyong-gear', 'rates/rental/#yongpyong-wear', 'rates/rental/#yongpyong-safety'];
   const steps = [['날짜·스키장 선택', '이용 날짜와 용평·알펜시아 중 스키장, 이용권(용평 4·6·8시간권, 알펜시아 1·2타임)을 고릅니다.'], ['렌탈·강습 선택', '스키·보드 장비, 의류, 강습 종목·인원·시간을 함께 고릅니다.'], ['확인 연락', '접수 내용을 확인해 전화나 문자로 안내드립니다. 리프트권은 이용 1일 전까지 예약해야 할인됩니다.']];
   return popupHtml(u) + `
@@ -193,7 +193,7 @@ export function home(u, posts = []) {
 <section class="sec sec-steps"><div class="wrap">
   <div class="sec-hd reveal"><p class="eyebrow">HOW TO BOOK</p><h2 class="h2">예약은 이렇게 진행됩니다</h2></div>
   <ol class="steps-row">${steps.map(([t, d], i) => `<li class="reveal"><span class="st-no">STEP ${i + 1}</span><strong>${t}</strong><p>${d}</p></li>`).join('')}</ol>
-  <p class="center"><a class="btn btn-red btn-lg" href="${u('reserve/')}">${ICON.cal}지금 예약하기</a></p>
+  <p class="center"><a class="btn btn-red btn-lg" href="${u('reserve/')}">${ICON.cal}지금 예약신청하기</a></p>
 </div></section>
 
 ${homeBlog(u, posts)}
@@ -351,7 +351,7 @@ export function alpensiaShop(u, posts = []) {
     <div class="only-m">${R.data.groups.map(gr => `<h3 class="h4">${esc(gr.group)}</h3>${rentalCards(R, gr.key)}`).join('')}</div></div>
   ${A && !A.pending ? `<div class="rate-block reveal" id="alpensia-lift"><h2 class="h3">${esc(A.title)} <span class="cond">${esc(A.cond)} 특별할인</span></h2><div class="only-pc">${liftTable(A)}</div><div class="only-m">${liftCards(A)}</div></div>` : ''}
   <p class="note">요금은 ${SITE.season} 요금표 기준이며 리조트 사정에 따라 바뀔 수 있습니다. 예약 때 최종 금액을 안내드립니다. 용평리조트 요금은 <a href="${u('rates/rental/')}">렌탈 요금</a>·<a href="${u('rates/lift/')}">리프트 요금</a>에서 보실 수 있습니다.</p>
-  <p class="btn-row"><a class="btn btn-red" href="${u('reserve/')}">${ICON.cal}알펜시아 렌탈 예약하기</a><a class="btn btn-line" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a><a class="btn btn-line" href="${u('location/')}">오시는 길</a></p>
+  <p class="btn-row"><a class="btn btn-red" href="${u('reserve/')}">${ICON.cal}알펜시아 렌탈 예약신청하기</a><a class="btn btn-line" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a><a class="btn btn-line" href="${u('location/')}">오시는 길</a></p>
 </div></section>
 <section class="sec sec-tint"><div class="wrap narrow"><h2 class="h3">알펜시아렌탈샵 자주 묻는 질문</h2>${faqList(FAQ.filter(f => f.pages.includes('alpensia')), true)}</div></section>
 ${posts.length ? `<section class="sec"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">알펜시아 이용 안내 글</h2><div class="pgrid">${posts.slice(0, 6).map(r => postCard(u, r)).join('')}</div></div></section>` : ''}` + ctaBand(u);
@@ -397,7 +397,7 @@ export function lessonFee(u) {
   <div class="reveal">${lessonTable()}</div>
   <h2 class="h3">강습 운영 원칙</h2><ul class="check reveal">${LESSON_FEE.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
   ${lessonVideos()}
-  <p class="center"><a class="btn btn-red btn-lg" href="${u('reserve/')}">${ICON.cal}강습 예약하기</a> <a class="btn btn-line btn-lg" href="${u('lesson/program/')}">강습 프로그램 보기</a></p>
+  <p class="center"><a class="btn btn-red btn-lg" href="${u('reserve/')}">${ICON.cal}강습 예약신청하기</a> <a class="btn btn-line btn-lg" href="${u('lesson/program/')}">강습 프로그램 보기</a></p>
 </div></section>
 <section class="sec sec-tint"><div class="wrap narrow">${faqList(FAQ.filter(f => f.pages.includes('lesson')), true)}</div></section>`;
 }
@@ -417,11 +417,11 @@ export function instructors(u) {
   ${answer('뽀드득 강사는 어떤 자격을 가지고 있나요?', `<strong>뽀드득 소속 강사는 대한스키지도자연맹(KSIA) 강사 자격을 보유하고 있습니다.</strong> 초급부터 상급까지 수준별·목표별 맞춤 강습을 1:1 또는 2:1로 진행합니다.`)}
   <div class="inst-page reveal">${instCards(u)}</div>
   <p class="note center-note">강사별 자격증 이미지는 개인정보 보호를 위해 자격 번호를 가린 상태입니다. 강사 배정과 강습 상담은 전화로 문의해 주세요.</p>
-  <p class="btn-row"><a class="btn btn-red" href="${u('reserve/')}">${ICON.cal}강습 예약하기</a><a class="btn btn-line" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a><a class="btn btn-line" href="${u('lesson/program/')}">강습 프로그램 보기</a></p>
+  <p class="btn-row"><a class="btn btn-red" href="${u('reserve/')}">${ICON.cal}강습 예약신청하기</a><a class="btn btn-line" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a><a class="btn btn-line" href="${u('lesson/program/')}">강습 프로그램 보기</a></p>
 </div></section>`;
 }
 
-// ── 견적문의·예약하기 (기존 게시판형 표 폼을 간결하게: 라벨 | 입력, 장비는 ± 수량, 이용자별 사이즈표) ──
+// ── 견적문의·예약신청하기 (기존 게시판형 표 폼을 간결하게: 라벨 | 입력, 장비는 ± 수량, 이용자별 사이즈표) ──
 export const SIZE_GUIDE = [
   ['나이', '아동용과 성인용 장비는 무게가 달라, 아동인지 성인인지 구분해 장비를 준비합니다.'],
   ['이름', '장비와 부츠에 이름표를 붙여 두어 도착하시면 신청하신 장비를 바로 찾으실 수 있습니다.'],
@@ -479,8 +479,8 @@ export function bookForm(u, type) {
 }
 export function book(u, type) {
   const isQ = type === 'quote';
-  return subHead(u, { eyebrow: isQ ? 'ESTIMATE' : 'RESERVATION', title: isQ ? '견적문의' : '예약하기', lead: isQ ? '이용 날짜와 스키장, 필요한 장비·강습을 알려 주시면 견적을 안내드립니다.' : '날짜·스키장·장비 수량과 이용자별 사이즈표를 한 번에 접수합니다.', bg: isQ ? 'scene/group.webp' : 'scene/lineup.webp', crumbs: [[isQ ? '견적문의' : '예약하기']] })
-    + subTabs(u, [['예약하기', 'reserve/'], ['견적문의', 'quote/']], isQ ? 'quote/' : 'reserve/')
+  return subHead(u, { eyebrow: isQ ? 'ESTIMATE' : 'RESERVATION', title: isQ ? '견적문의' : '예약신청하기', lead: isQ ? '이용 날짜와 스키장, 필요한 장비·강습을 알려 주시면 견적을 안내드립니다.' : '날짜·스키장·장비 수량과 이용자별 사이즈표를 한 번에 접수합니다.', bg: isQ ? 'scene/group.webp' : 'scene/lineup.webp', crumbs: [[isQ ? '견적문의' : '예약신청하기']] })
+    + subTabs(u, [['예약신청하기', 'reserve/'], ['견적문의', 'quote/']], isQ ? 'quote/' : 'reserve/')
     + `<section class="sec"><div class="wrap book-grid">
   <div>${bookForm(u, type)}</div>
   <aside class="book-aside">
@@ -505,7 +505,7 @@ export function privacy(u) {
 </div></section>`;
 }
 export function notFound(u) {
-  return `<section class="sec nf"><div class="wrap narrow center"><p class="eyebrow">404</p><h1 class="h2">페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 없는 페이지입니다.</p><p><a class="btn btn-red" href="${u('')}">홈으로</a> <a class="btn btn-line" href="${u('reserve/')}">예약하기</a></p></div></section>`;
+  return `<section class="sec nf"><div class="wrap narrow center"><p class="eyebrow">404</p><h1 class="h2">페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 없는 페이지입니다.</p><p><a class="btn btn-red" href="${u('')}">홈으로</a> <a class="btn btn-line" href="${u('reserve/')}">예약신청하기</a></p></div></section>`;
 }
 
 // ── 블로그 ──
@@ -537,7 +537,7 @@ const MID_CTA = {
 const MID_DEF = ['장비 예약은 하루 전까지', '날짜와 스키장, 필요한 장비만 알려 주시면 예약가로 준비해 두고 견적을 안내해 드립니다.', 'rates/rental/', '렌탈 요금 보기'];
 function postMidCta(u, p) {
   const [t, d, path, label] = MID_CTA[p.category] || MID_DEF;
-  const box = `<aside class="post-midcta" aria-label="예약 안내"><p><strong>${t}</strong> ${d}</p><p class="btns"><a class="btn btn-red btn-sm" href="${u('reserve/')}" data-cta="post_mid">${ICON.cal}예약하기</a><a class="btn btn-line btn-sm" href="${SITE.phoneHref}" data-cta="post_mid">${ICON.phone}${SITE.phone}</a><a class="btn btn-line btn-sm" href="${u(path)}" data-cta="post_mid">${label}</a></p></aside>`;
+  const box = `<aside class="post-midcta" aria-label="예약 안내"><p><strong>${t}</strong> ${d}</p><p class="btns"><a class="btn btn-red btn-sm" href="${u('reserve/')}" data-cta="post_mid">${ICON.cal}예약신청하기</a><a class="btn btn-line btn-sm" href="${SITE.phoneHref}" data-cta="post_mid">${ICON.phone}${SITE.phone}</a><a class="btn btn-line btn-sm" href="${u(path)}" data-cta="post_mid">${label}</a></p></aside>`;
   const n = p.toc.length >= 4 ? 3 : 2;
   let i = 0;
   return p.html.replace(/<h2 id="h-/g, m => (++i === n ? box + m : m));
@@ -550,7 +550,7 @@ export function blogPost(u, p, related) {
     <div class="prose">${postMidCta(u, p)}</div>
     ${p.faq.length ? `<section class="post-faq"><h2 class="h3">자주 묻는 질문</h2>${faqList(p.faq, true)}</section>` : ''}
     ${(p.tags || []).length ? `<p class="post-tags">${p.tags.map(t => `<span>#${esc(t)}</span>`).join('')}</p>` : ''}
-  </div><aside class="post-aside"><div class="aside-card"><h2 class="h4">예약·문의</h2><p>날짜와 스키장, 필요한 장비만 알려 주시면 견적을 안내해 드립니다.</p><p class="btn-row"><a class="btn btn-red btn-sm" href="${u('reserve/')}">${ICON.cal}예약하기</a><a class="btn btn-line btn-sm" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a></p></div>
+  </div><aside class="post-aside"><div class="aside-card"><h2 class="h4">예약·문의</h2><p>날짜와 스키장, 필요한 장비만 알려 주시면 견적을 안내해 드립니다.</p><p class="btn-row"><a class="btn btn-red btn-sm" href="${u('reserve/')}">${ICON.cal}예약신청하기</a><a class="btn btn-line btn-sm" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a></p></div>
     <div class="aside-card"><h2 class="h4">요금 바로 보기</h2><ul class="aside-links"><li><a href="${u('rates/rental/')}">렌탈 요금</a></li><li><a href="${u('rates/lift/')}">리프트권 할인</a></li><li><a href="${u('lesson/')}">강습 요금</a></li></ul></div></aside></div></article>
   ${related.length ? `<section class="sec sec-tint"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">함께 읽으면 좋은 글</h2><div class="pgrid">${related.map(r => postCard(u, r)).join('')}</div></div></section>` : ''}` + ctaBand(u);
 }

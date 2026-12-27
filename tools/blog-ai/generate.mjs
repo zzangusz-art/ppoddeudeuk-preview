@@ -41,7 +41,7 @@ function factSheet() {
   for (const p of PROGRAM) L.push(`[강습 프로그램 ${p.name}] ${p.lead} 배우는 내용: ${[...new Set(p.rows.flatMap(r => r.learn || []))].join(', ')}.`);
   L.push(`[강사진] ${INSTRUCTORS.map(t => [t.name, t.cred].filter(Boolean).join(' ')).join(', ')}. 강사 개인의 경력·실적은 사실 목록에 없으면 쓰지 않는다.`);
   for (const s of STAY) L.push(`[숙박 ${s.name}(${s.resort || '용평리조트'})] ${s.lead} 객실: ${s.types.flatMap(t => t.rooms.map(r => `${r[1]}(${r[3]}, 투숙 ${r[4]})`)).join(', ')}. 비품: ${s.amenity.appliance}.`);
-  L.push('[예약 방법] 홈페이지 예약하기·견적문의(/reserve/, /quote/)에서 날짜·스키장·이용타임·장비·강습을 고르거나 전화. 리프트권 특별할인가는 이용 1일 전까지 예약 시 적용(용평 비수기·성수기 할인율이 다름, 알펜시아는 대인·소인 균일가). 접수 후 문자 또는 전화로 확인 연락.');
+  L.push('[예약 방법] 홈페이지 예약신청하기·견적문의(/reserve/, /quote/)에서 날짜·스키장·이용타임·장비·강습을 고르거나 전화. 리프트권 특별할인가는 이용 1일 전까지 예약 시 적용(용평 비수기·성수기 할인율이 다름, 알펜시아는 대인·소인 균일가). 접수 후 문자 또는 전화로 확인 연락.');
   return L.join('\n');
 }
 function allowedNumbers(sheet) {

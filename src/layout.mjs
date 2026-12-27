@@ -11,7 +11,7 @@ export const NAV = [
   { name: '숙박안내', href: 'stay/tower/', sec: ['stay'], sub: [['타워 콘도', 'stay/tower/'], ['빌라 콘도', 'stay/villa/'], ['그린피아 콘도', 'stay/greenpia/'], ['알펜시아 콘도', 'stay/alpensia/']] },
   { name: '강습안내', href: 'lesson/', sec: ['lesson'], sub: [['강습 요금', 'lesson/'], ['강사진 소개', 'lesson/instructors/'], ['강습 프로그램', 'lesson/program/']] },
   { name: '견적문의', href: 'quote/', sec: ['quote'], sub: [['견적문의', 'quote/'], ['견적확인', 'quote/#check']] },
-  { name: '예약하기', href: 'reserve/', sec: ['reserve'], sub: [['예약하기', 'reserve/'], ['예약확인', 'reserve/#check'], ['네이버 예약', 'soon']] },
+  { name: '예약신청하기', href: 'reserve/', sec: ['reserve'], sub: [['예약신청하기', 'reserve/'], ['예약확인', 'reserve/#check'], ['네이버 예약', 'soon']] },
   { name: '중고장비 직거래장터', href: 'secondhand/', sec: ['secondhand'], sub: [['중고장비 직거래장터', 'secondhand/']] },
 ];
 const subLink = (u, t, h) => h === 'soon' ? `<a href="#" data-soon>${esc(t)}</a>` : `<a href="${u(h)}">${esc(t)}</a>`;
@@ -103,7 +103,7 @@ ${tracking(track)}
     <div class="mega-bg" aria-hidden="true"></div>
     <div class="hd-act">
       <a class="hd-tel" href="${SITE.phoneHref}">${ICON.phone}<span>${SITE.phone}</span></a>
-      <a class="btn btn-red btn-sm hd-cta" href="${u('reserve/')}">예약하기</a>
+      <a class="btn btn-red btn-sm hd-cta" href="${u('reserve/')}">예약신청하기</a>
       <button class="hd-menu" type="button" data-drawer-open="menu" aria-label="전체 메뉴 열기" aria-controls="drawer-menu">${ICON.menu}</button>
     </div>
   </div>
@@ -113,7 +113,7 @@ ${tracking(track)}
   <div class="drawer-panel">
     <div class="drawer-hd"><img src="${u('assets/img/brand/logo.webp')}" alt="${SITE.name}" width="160" height="43" loading="lazy"><button type="button" class="icon-btn" data-drawer-close aria-label="메뉴 닫기">${ICON.close}</button></div>
     <nav class="drawer-nav" aria-label="전체 메뉴">${drawer}</nav>
-    <div class="drawer-ft"><a class="btn btn-line" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a><a class="btn btn-red" href="${u('reserve/')}">${ICON.cal}예약하기</a></div>
+    <div class="drawer-ft"><a class="btn btn-line" href="${SITE.phoneHref}">${ICON.phone}${SITE.phone}</a><a class="btn btn-red" href="${u('reserve/')}">${ICON.cal}예약신청하기</a></div>
   </div>
 </div>
 <main id="main">
@@ -133,7 +133,7 @@ ${body}
   <a href="${SITE.phoneHref}">${ICON.phone}<span>전화</span></a>
   <a href="${u('rates/lift/')}">${ICON.ticket}<span>요금</span></a>
   <button type="button" data-drawer-open="quick">${ICON.doc}<span>문의·접수</span></button>
-  <a class="is-main" href="${u('reserve/')}">${ICON.cal}<span>예약하기</span></a>
+  <a class="is-main" href="${u('reserve/')}">${ICON.cal}<span>예약신청하기</span></a>
 </nav>
 <div class="fab" role="complementary" aria-label="빠른 문의">
   <a class="fab-call" href="${SITE.phoneHref}">${ICON.phone}<b>전화상담</b><span>${SITE.phone}</span></a>
