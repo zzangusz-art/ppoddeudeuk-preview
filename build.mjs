@@ -37,11 +37,11 @@ const V = crypto.createHash('md5').update(fs.readFileSync(path.join(ROOT, 'asset
 
 const write = (rel, html) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
 const pages = [];
-// 사이트맵 lastmod: 페이지 내용(제목·설명·본문)이 바뀐 날짜. content/lastmod.json 에 해시와 날짜를 남겨 두고, 해시가 다르면 오늘 날짜로 바꾼다(네이버·구글이 바뀐 페이지를 다시 가져가게)
+// 사이트맵 lastmod: 페이지 내용(제목·설명·<main> 본문)이 바뀐 날짜 — 상단 메뉴·하단 정보처럼 전 페이지 공통 부분은 빼고 본다. content/lastmod.json 에 해시와 날짜를 남겨 두고, 해시가 다르면 오늘 날짜로 바꾼다(네이버·구글이 바뀐 페이지를 다시 가져가게)
 const LM_FILE = path.join(ROOT, 'content/lastmod.json');
 const LM = (() => { try { return JSON.parse(fs.readFileSync(LM_FILE, 'utf8')); } catch { return {}; } })();
 const LM_TODAY = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
-const lastmodOf = (out, s, since) => { const h = crypto.createHash('sha1').update(s.replace(/\?v=[0-9a-f]{8}/g, '')).digest('hex').slice(0, 16); if (!LM[out] || LM[out].h !== h) LM[out] = { h, d: !LM[out] && since ? since : LM_TODAY }; return LM[out].d; };
+const lastmodOf = (out, s, since) => { const h = crypto.createHash('sha1').update(s.replace(/\?v=[0-9a-f]{8}/g, '').replace(/\r/g, '')).digest('hex').slice(0, 16); if (!LM[out] || LM[out].h !== h) LM[out] = { h, d: !LM[out] && since ? since : LM_TODAY }; return LM[out].d; };
 const nowKST = (() => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value])); return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour === '24' ? '00' : p.hour}:${p.minute}` }; })();
 const POSTS = loadPosts(path.join(ROOT, 'content/blog'), { R: '../../', now: process.env.BLOG_ALL === '1' ? null : nowKST });
 // 메인 키워드(2026-11-10 지정): 용평렌탈샵 · 용평리조트렌탈샵 · 용평스키장렌탈샵 · 알펜시아렌탈샵 · 용평스키장 렌탈
@@ -53,7 +53,7 @@ const faqOf = key => FAQ.filter(f => f.pages.includes(key));
 function emit({ out, title, description, body, section = '', pri = '0.7', type, crumbs, faq = [], extra = [], keywords = [], bodyClass = '', lastmod = '', since = '' }) {
   const url = pageUrl(out);
   const html = body(makeUrl(out));
-  if (!lastmod) lastmod = lastmodOf(out, title + '\n' + description + '\n' + html, since);
+  if (!lastmod) lastmod = lastmodOf(out, title + '\n' + description + '\n' + ((html.match(/<main[\s\S]*?<\/main>/) || [html])[0]), since);
   const schema = S.graph(S.business(), S.website(), S.webpage({ url, title, description, type, modified: lastmod }), crumbs ? bc(crumbs) : null, S.faqPage(faq, url), ...extra);
   write(out, page({ title, description, url, schema, section, noindex: !!PREVIEW, v: V, bodyClass, track: !PREVIEW, keywords: [...new Set([...keywords, ...CORE])] }, makeUrl(out), html));
   pages.push({ out, pri, lastmod });
