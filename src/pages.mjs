@@ -129,7 +129,6 @@ export function home(u, posts = []) {
   return popupHtml(u) + `
 <section class="hero${HERO.mode === 'photo' && HERO.img ? ' is-photo' : ''}" data-hero>
   ${HERO.mode === 'photo' && HERO.img ? `<picture class="hero-pic">${HERO.imgM ? `<source media="(max-width: 760px)" srcset="${u('assets/img/' + HERO.imgM)}">` : ''}<img src="${u('assets/img/' + HERO.img)}" alt="${esc(HERO.alt || '뽀드득 용평 스키 렌탈샵')}" fetchpriority="high" decoding="async"></picture>` : `<picture class="hero-pic hero-poster"><source media="(max-width: 760px)" srcset="${u('assets/video/hero-poster-m.webp')}" type="image/webp"><source srcset="${u('assets/video/hero-poster.webp')}" type="image/webp"><img src="${u('assets/video/hero-poster.jpg')}" alt="" fetchpriority="high" decoding="async"></picture><video class="hero-v" muted playsinline loop autoplay preload="auto" data-src-slow="${u('assets/video/hero-1280.mp4')}?v=1120" aria-label="뽀드득 스키 영상: 슬로프를 내려오는 스키어들, 마지막에 뽀드득 로고"><source media="(max-width: 760px)" src="${u('assets/video/hero-m.mp4')}?v=1120" type="video/mp4"><source src="${u('assets/video/hero-1920.mp4')}" type="video/mp4"></video>`}
-  <h1 class="sr">용평렌탈샵 뽀드득 — 용평리조트·용평스키장·알펜시아 스키 렌탈샵</h1>
   ${HERO.mode === 'photo' && HERO.img ? '' : `<div class="hero-ctl"><button type="button" class="icon-btn glass" data-hero-sound aria-pressed="false" aria-label="소리 켜기">${ICON.mute}</button><button type="button" class="icon-btn glass" data-hero-replay aria-label="처음부터 다시 보기">${ICON.replay}</button></div>`}
 </section>
 
@@ -138,8 +137,8 @@ export function home(u, posts = []) {
 <section class="sec sec-about"><div class="wrap about-grid">
   <div class="reveal">
     <p class="eyebrow">ABOUT PPODDEUDEUK</p>
-    <h2 class="h2">뽀드득은 어떤 곳인가요?</h2>
-    <p class="answer-p"><strong>뽀드득은 강원 평창군 대관령면 올림픽로 238, 용평리조트(모나 용평)·용평스키장과 알펜시아 스키장 인근에 있는 스키·스노보드 렌탈샵입니다.</strong></p>
+    <h1 class="h2">용평렌탈샵 뽀드득은 어떤 곳인가요?</h1>
+    <p class="answer-p"><strong>용평렌탈샵 뽀드득은 강원 평창군 대관령면 올림픽로 238, 용평리조트(모나 용평)·용평스키장과 알펜시아 스키장 인근에 있는 스키·스노보드 렌탈샵입니다.</strong></p>
     ${aboutPoints()}
     <ul class="facts">
       <li><b>리프트권</b><span>용평 4시간권 대인 ${won(LIFT_Y.rows[0].adult[0][0])} → ${LIFT_Y.seasons.map((s, i) => `${esc(s)} <em>${won(LIFT_Y.rows[0].adult[i][1])}</em>`).join(' · ')} <span class="tag33">1일 전 예약 ${esc(liftPctText(LIFT_Y))}</span>${LIFT_A && !LIFT_A.pending ? `<br>알펜시아 ${LIFT_A.flat ? '대인·소인 균일 ' : ''}<em>${won(Math.min(...LIFT_A.rows.map(r => r.adult[0][1]).filter(Boolean)))}</em>부터 <span class="tag33">1일 전 예약 ${esc(liftPctText(LIFT_A))}</span>` : ''}</span></li>
@@ -158,6 +157,11 @@ export function home(u, posts = []) {
     ['용평렌탈샵', '용평리조트·용평스키장', [`4·6·8시간권 이용 · 정설 ${esc(ry.grooming || '')}`, `초급자 스키·보드 4시간권 ${won(RENTAL_FROM)}부터(예약할인가)`, `리프트권 1일 전 예약 ${esc(liftPctText(LIFT_Y))} 할인`], [['렌탈 요금 보기', 'rates/rental/#yongpyong'], ['용평렌탈샵 고르는 기준', 'blog/yongpyong-rental-shop/']]],
     ['알펜시아렌탈샵', '알펜시아리조트 스키장', [`1타임(오전·오후·야간)·2타임(주간·후야) · 정설 ${esc(ra.grooming || '')}`, `초급자 스키·보드 1타임 ${won(rp(Ra.data, 'gear', /초급/)?.[1] || 0)}부터(예약할인가)`, LIFT_A && !LIFT_A.pending ? `리프트권 대인·소인 같은 금액 ${won(LIFT_A.rows[0].adult[0][1])}부터(1일 전 예약)` : '리프트권은 전화로 안내'], [['알펜시아렌탈샵 안내', 'alpensia/'], ['알펜시아 렌탈 이용법', 'blog/alpensia-rental-shop/']]],
   ].map(([t, s, li, links]) => `<article class="shop-card reveal"><h3>${t} <small>${s}</small></h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul><p class="shop-links">${links.map(([lt, h], i) => `<a class="btn ${i ? 'btn-line' : 'btn-red'} btn-sm" href="${u(h)}">${lt}</a>`).join('')}</p></article>`).join(''); })()}</div>
+</div></section>
+
+<section class="sec home-guide" id="guide"><div class="wrap">
+  <div class="sec-hd reveal"><p class="eyebrow">GUIDE</p><h2 class="h2">용평렌탈샵 고를 때 많이 묻는 질문</h2><p>장비를 고르는 기준부터 준비물까지, 예약 전에 자주 확인하시는 내용입니다.</p></div>
+  <div class="guide-grid">${FAQ.filter(f => f.pages.includes('guide')).map(f => `<article class="guide-it reveal"><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>${f.more ? `<a class="link-more" href="${u(f.more[1])}">${esc(f.more[0])} ${ICON.arrow}</a>` : ''}</article>`).join('')}</div>
 </div></section>
 
 <section class="sec main-rates" id="rates">

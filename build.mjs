@@ -63,7 +63,7 @@ function emit({ out, title, description, body, section = '', pri = '0.7', type, 
 emit({ out: 'index.html', pri: '1.0', bodyClass: 'home',
   title: '용평렌탈샵 뽀드득 | 용평스키장·알펜시아 렌탈샵',
   description: `용평리조트·알펜시아 5분, 용평스키장 렌탈샵 뽀드득. 스키·보드 장비 렌탈 ${won(RENTAL_FROM)}부터, 스키복 렌탈, 리프트권 1일 전 예약 특별할인(용평 ${liftPctText(LIFT_Y)}), 1:1·2:1 스키 강습까지 한 곳에서. ☎ ${SITE.phone}`,
-  keywords: [...MAIN_KW, '모나 용평 렌탈', '용평 스키복 렌탈'], faq: faqOf('home'),
+  keywords: [...MAIN_KW, '모나용평 렌탈샵', '모나 용평 렌탈', '용평 스키복 렌탈'], faq: [...faqOf('guide'), ...faqOf('home')],
   body: u => P.home(u, POSTS) });
 
 // ── 블로그(예약 공개: date·time 이 지금(KST)보다 늦은 글은 아직 빌드하지 않는다) ──
