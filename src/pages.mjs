@@ -230,7 +230,8 @@ export function about(u) {
   ${answer('뽀드득은 어떤 곳인가요?', `<strong>뽀드득은 강원 평창군 대관령면 올림픽로 238, 용평리조트(모나 용평)·용평스키장과 알펜시아 스키장 인근에 있는 스키·스노보드 렌탈샵입니다.</strong> 겨울바라기 AC가 운영하며, 25/26 시즌에 겨울바라기에서 뽀드득으로 이름을 바꿨습니다. 네이버 지도와 카카오맵에는 「용평스키장렌탈샵 뽀드득」, 「뽀드득 렌탈샵」으로 등록되어 있습니다.`)}
   <div class="reveal">${aboutPoints()}</div>
   <div class="prose reveal">${ABOUT.paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-</div></section>` + ctaBand(u);
+</div></section>
+<section class="sec sec-tint"><div class="wrap narrow">${faqList(FAQ.filter(f => f.pages.includes('about')), true)}</div></section>` + ctaBand(u);
 }
 
 export function location(u) {
