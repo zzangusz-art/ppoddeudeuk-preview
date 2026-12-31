@@ -7,7 +7,7 @@ export const NAV = [
   // 기존 홈페이지 전체 메뉴 그대로(soon = 기존에도 '준비중'이던 항목: 누르면 안내)
   { name: '뽀드득 안내', href: 'about/', sec: ['about', 'location', 'notice', 'faq', 'blog'], sub: [['공지사항', 'notice/'], ['소개', 'about/'], ['오시는 길', 'location/'], ['자주 묻는 질문', 'faq/'], ['블로그', 'blog/']] },
   { name: '갤러리', href: 'gallery/', sec: ['gallery'], sub: [['의류', 'gallery/#의류'], ['장비', 'gallery/#장비'], ['장비관리', 'gallery/#장비관리'], ['강습', 'gallery/#강습'], ['중고장비 직거래', 'secondhand/']] },
-  { name: '요금안내', href: 'rates/lift/', sec: ['rates'], sub: [['리프트 요금', 'rates/lift/'], ['렌탈 요금', 'rates/rental/'], ['알펜시아렌탈샵', 'alpensia/']] },
+  { name: '요금안내', href: 'rates/lift/', sec: ['rates'], sub: [['리프트 요금', 'rates/lift/'], ['렌탈 요금', 'rates/rental/'], ['용평스키장 안내', 'yongpyong/'], ['알펜시아렌탈샵', 'alpensia/']] },
   { name: '숙박안내', href: 'stay/tower/', sec: ['stay'], sub: [['타워 콘도', 'stay/tower/'], ['빌라 콘도', 'stay/villa/'], ['그린피아 콘도', 'stay/greenpia/'], ['알펜시아 콘도', 'stay/alpensia/']] },
   { name: '강습안내', href: 'lesson/', sec: ['lesson'], sub: [['강습 요금', 'lesson/'], ['강사진 소개', 'lesson/instructors/'], ['강습 프로그램', 'lesson/program/']] },
   { name: '견적문의', href: 'quote/', sec: ['quote'], sub: [['견적문의', 'quote/'], ['견적확인', 'quote/#check']] },
@@ -124,7 +124,7 @@ ${body}
   <div class="wrap ft-in">
     <a class="ft-logo" href="${u('')}"><img src="${u('assets/img/brand/logo.webp')}" alt="${SITE.name}" width="240" height="64" loading="lazy"></a>
     <address class="ft-info"><span>대표 : ${SITE.ceo}</span><span>사업자등록번호 : ${SITE.bizNo}</span><br><span>주소 : ${SITE.address.full}</span><span>고객센터 : <a href="${SITE.phoneHref}">${SITE.phone}</a></span></address>
-    <ul class="ft-links"><li><a href="${u('')}">용평렌탈샵</a></li><li><a href="${u('alpensia/')}">알펜시아렌탈샵</a></li><li><a href="${u('privacy/')}">개인정보처리방침</a></li><li><a href="${u('privacy/#email')}">이메일무단수집거부</a></li></ul>
+    <ul class="ft-links"><li><a href="${u('')}">용평렌탈샵</a></li><li><a href="${u('yongpyong/')}">용평스키장 안내</a></li><li><a href="${u('alpensia/')}">알펜시아렌탈샵</a></li><li><a href="${u('privacy/')}">개인정보처리방침</a></li><li><a href="${u('privacy/#email')}">이메일무단수집거부</a></li></ul>
     <p class="ft-copy">Copyright by ${SITE.name}. All Right Reserved.</p>
     ${bodyClass.split(' ').includes('home') ? '<p class="ft-credit">요금표 카드 사진: 용평 돔 — Korea.net / Korean Culture and Information Service, 알펜시아 스키점프대 — Republic of Korea (Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>)</p>' : ''}
   </div>

@@ -42,6 +42,8 @@ const LM_FILE = path.join(ROOT, 'content/lastmod.json');
 const LM = (() => { try { return JSON.parse(fs.readFileSync(LM_FILE, 'utf8')); } catch { return {}; } })();
 const LM_TODAY = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 const lastmodOf = (out, s, since) => { const h = crypto.createHash('sha1').update(s.replace(/\?v=[0-9a-f]{8}/g, '').replace(/\r/g, '')).digest('hex').slice(0, 16); if (!LM[out] || LM[out].h !== h) LM[out] = { h, d: !LM[out] && since ? since : LM_TODAY }; return LM[out].d; };
+// 글·안내 페이지의 관련 글 카드는 수정일 계산에서 뺀다(새 글이 나올 때마다 예전 글 수정일이 바뀌던 문제). 홈·블로그 목록은 새 글이 곧 변경이라 그대로
+const mainOf = (out, html) => { const m = (html.match(/<main[\s\S]*?<\/main>/) || [html])[0]; return out === 'index.html' || out === 'blog/index.html' ? m : m.replace(/<article class="pcard[\s\S]*?<\/article>/g, ''); };
 const nowKST = (() => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value])); return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour === '24' ? '00' : p.hour}:${p.minute}` }; })();
 const POSTS = loadPosts(path.join(ROOT, 'content/blog'), { R: '../../', now: process.env.BLOG_ALL === '1' ? null : nowKST });
 // 메인 키워드(2026-11-10 지정): 용평렌탈샵 · 용평리조트렌탈샵 · 용평스키장렌탈샵 · 알펜시아렌탈샵 · 용평스키장 렌탈
@@ -53,7 +55,7 @@ const faqOf = key => FAQ.filter(f => f.pages.includes(key));
 function emit({ out, title, description, body, section = '', pri = '0.7', type, crumbs, faq = [], extra = [], keywords = [], bodyClass = '', lastmod = '', since = '' }) {
   const url = pageUrl(out);
   const html = body(makeUrl(out));
-  if (!lastmod) lastmod = lastmodOf(out, title + '\n' + description + '\n' + ((html.match(/<main[\s\S]*?<\/main>/) || [html])[0]), since);
+  if (!lastmod) lastmod = lastmodOf(out, title + '\n' + description + '\n' + mainOf(out, html), since);
   const schema = S.graph(S.business(), S.website(), S.webpage({ url, title, description, type, modified: lastmod }), crumbs ? bc(crumbs) : null, S.faqPage(faq, url), ...extra);
   write(out, page({ title, description, url, schema, section, noindex: !!PREVIEW, v: V, bodyClass, track: !PREVIEW, keywords: [...new Set([...keywords, ...CORE])] }, makeUrl(out), html));
   pages.push({ out, pri, lastmod });
@@ -67,8 +69,11 @@ emit({ out: 'index.html', pri: '1.0', bodyClass: 'home',
   body: u => P.home(u, POSTS) });
 
 // ── 블로그(예약 공개: date·time 이 지금(KST)보다 늦은 글은 아직 빌드하지 않는다) ──
+// 함께 보기: 주제(태그·키워드·제목 낱말)가 가까운 글. 최신 글 3편만 걸면 핵심 글로 가는 링크가 끊긴다. 같은 점수는 먼저 나온 글부터(목록이 매일 바뀌지 않게)
+const words = p => new Set([p.keyword, ...(p.tags || []), p.title].filter(Boolean).join(' ').split(/[\s,·|?!()]+/).filter(w => w.length > 1));
+const relatedOf = p => { const a = words(p); return POSTS.filter(x => x !== p).map(x => ({ x, s: [...words(x)].filter(w => a.has(w)).length * 2 + (x.category === p.category ? 1 : 0) })).filter(r => r.s > 1).sort((m, n) => n.s - m.s || (m.x.date + m.x.slug).localeCompare(n.x.date + n.x.slug)).slice(0, 3).map(r => r.x); };
 for (const p of POSTS) {
-  const rel = POSTS.filter(x => x !== p && x.category === p.category).slice(0, 3);
+  const rel = relatedOf(p);
   const url = SITE.url + `blog/${p.slug}/`, img = SITE.url + 'assets/img/og-logo.jpg';
   emit({ out: `blog/${p.slug}/index.html`, section: 'blog', pri: '0.6', type: 'WebPage', crumbs: [['홈', ''], ['블로그', 'blog/'], [p.title, `blog/${p.slug}/`]], faq: p.faq,
     title: (p.title + ' | 뽀드득').length <= 30 ? `${p.title} | 뽀드득` : p.title, description: p.description, keywords: [p.keyword, ...(p.tags || [])].filter(Boolean), since: p.date,
@@ -83,7 +88,7 @@ emit({ out: 'blog/index.html', section: 'blog', pri: '0.7', type: 'CollectionPag
 
 // ── 뽀드득 안내 ──
 emit({ out: 'about/index.html', section: 'about', type: 'AboutPage', crumbs: [['홈', ''], ['소개', 'about/']], faq: faqOf('about'),
-  title: '뽀드득 소개 — 용평렌탈샵·스키 강습 (구 겨울바라기)', description: `뽀드득은 프리미엄 스키·보드 렌탈과 전문 강습을 함께 운영합니다. ${SITE.near}. ${SCALE.gear}·${SCALE.wear}·${SCALE.staff}.`,
+  title: '뽀드득 — 용평·알펜시아 스키 렌탈샵 소개 (구 겨울바라기)', description: `뽀드득은 프리미엄 스키·보드 렌탈과 전문 강습을 함께 운영합니다. ${SITE.near}. ${SCALE.gear}·${SCALE.wear}·${SCALE.staff}.`,
   body: u => P.about(u) });
 emit({ out: 'location/index.html', section: 'location', crumbs: [['홈', ''], ['오시는 길', 'location/']], faq: faqOf('location'),
   title: '용평렌탈샵 뽀드득 오시는 길 | 올림픽로 238', description: `${SITE.address.full}(지번 ${SITE.address.old}). ${SITE.near}. 대표전화 ${SITE.phone}. 카카오맵·네이버 지도 바로가기.`,
@@ -114,6 +119,13 @@ emit({ out: 'rates/rental/index.html', section: 'rates', pri: '0.9', crumbs: [['
   title: `용평스키장·알펜시아 렌탈 요금 ${SITE.season} | 뽀드득`, description: `100% 새제품 장비·의류. 용평 4시간권 예약할인가 초급자 스키·보드 ${won(rp(RENTALS[0].data, 'gear', /초급/)?.[1] || 0)}, 중급자 ${won(25000)}, 하이엔드·버튼 스텝온 ${won(40000)}~. 의류 ${won(20000)}~, 헬멧·고글·보호대 ${won(5000)}~. 알펜시아 요금표 포함.`,
   keywords: ['용평스키장 렌탈 가격', '용평리조트 렌탈 요금', '알펜시아 렌탈 요금', '용평 스키복 렌탈', '어반그레이 렌탈', '용평 보드 렌탈'],
   body: u => P.rental(u) });
+
+// ── 용평스키장 이용 안내 ──
+emit({ out: 'yongpyong/index.html', section: 'rates', pri: '0.9', crumbs: [['홈', ''], ['요금안내', 'rates/lift/'], ['용평스키장 안내', 'yongpyong/']], faq: faqOf('yongpyong'),
+  title: '용평스키장 슬로프·운영시간·리프트권·렌탈 안내 | 뽀드득',
+  description: `용평스키장(모나용평) 운영시간 08:30~22:00, 초급 옐로우부터 최상급까지 실력별 슬로프, 4·6·8시간권 고르는 법과 ${SITE.season} 렌탈 요금을 정리했습니다. 스키장까지 차로 약 5분, 용평렌탈샵 뽀드득.`,
+  keywords: ['용평스키장', '용평스키장 렌탈', '모나용평 스키장', '용평스키장 슬로프', '용평스키장 운영시간', '용평스키장 초보'],
+  body: u => P.yongpyongSki(u, ['ski-first-time-yongpyong', 'yongpyong-ski-time-slots', 'yongpyong-ski-resort-rental-shop', 'yongpyong-grooming-time', 'yongpyong-vs-alpensia', 'yongpyong-ski-trip-cost'].map(s => POSTS.find(p => p.slug === s)).filter(Boolean)) });
 
 // ── 알펜시아렌탈샵(검색어 전용 안내) ──
 emit({ out: 'alpensia/index.html', section: 'rates', pri: '0.9', crumbs: [['홈', ''], ['요금안내', 'rates/lift/'], ['알펜시아렌탈샵', 'alpensia/']], faq: faqOf('alpensia'),

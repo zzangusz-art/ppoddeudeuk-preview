@@ -1,5 +1,5 @@
 // 페이지 본문. 기존 홈페이지 메뉴·내용을 그대로 옮기고(미러링), 질문형 제목과 첫 문단 직답을 더했다.
-import { LIFT_Y, LIFT_A, liftSeasonPct, liftPctText, rp, RENTAL_FROM } from './data.mjs';
+import { YP_SKI, LIFT_Y, LIFT_A, liftSeasonPct, liftPctText, rp, RENTAL_FROM } from './data.mjs';
 import { BLOG, POPUP, INSTRUCTORS, INSTRUCTOR_LEAD, SITE, ABOUT, RESORTS, VISIT_TIMES, LIFT, RENTALS, RENTAL_ITEMS, HOME_PHOTOS, RATE_CARDS, LESSON_VIDEOS, HERO, LESSON_FEE, PROGRAM, STAY, GALLERY, GALLERY_CATS, USED, NOTICES, PRIVACY, FAQ } from './data.mjs';
 import { esc, won, img, phImg, kdate, smOf } from './lib.mjs';
 import { ICON } from './layout.mjs';
@@ -154,7 +154,7 @@ export function home(u, posts = []) {
 <section class="sec sec-tint home-shops" id="shops"><div class="wrap">
   <div class="sec-hd reveal"><p class="eyebrow">RENTAL SHOP</p><h2 class="h2">용평렌탈샵·알펜시아렌탈샵, 한 매장에서</h2><p>뽀드득은 용평리조트(모나 용평)·용평스키장과 알펜시아 스키장 모두 차로 약 5분입니다. 스키장을 말씀해 주시면 그 이용권에 맞춘 요금으로 장비와 스키복을 준비해 둡니다.</p></div>
   <div class="shop-cards">${(() => { const Ra = RENTALS.find(r => r.id === 'alpensia'), ry = RESORTS.find(r => r.id === 'yongpyong') || {}, ra = RESORTS.find(r => r.id === 'alpensia') || {}; return [
-    ['용평렌탈샵', '용평리조트·용평스키장', [`4·6·8시간권 이용 · 정설 ${esc(ry.grooming || '')}`, `초급자 스키·보드 4시간권 ${won(RENTAL_FROM)}부터(예약할인가)`, `리프트권 1일 전 예약 ${esc(liftPctText(LIFT_Y))} 할인`], [['렌탈 요금 보기', 'rates/rental/#yongpyong'], ['용평렌탈샵 고르는 기준', 'blog/yongpyong-rental-shop/']]],
+    ['용평렌탈샵', '용평리조트·용평스키장', [`4·6·8시간권 이용 · 정설 ${esc(ry.grooming || '')}`, `초급자 스키·보드 4시간권 ${won(RENTAL_FROM)}부터(예약할인가)`, `리프트권 1일 전 예약 ${esc(liftPctText(LIFT_Y))} 할인`], [['렌탈 요금 보기', 'rates/rental/#yongpyong'], ['용평스키장 안내', 'yongpyong/']]],
     ['알펜시아렌탈샵', '알펜시아리조트 스키장', [`1타임(오전·오후·야간)·2타임(주간·후야) · 정설 ${esc(ra.grooming || '')}`, `초급자 스키·보드 1타임 ${won(rp(Ra.data, 'gear', /초급/)?.[1] || 0)}부터(예약할인가)`, LIFT_A && !LIFT_A.pending ? `리프트권 대인·소인 같은 금액 ${won(LIFT_A.rows[0].adult[0][1])}부터(1일 전 예약)` : '리프트권은 전화로 안내'], [['알펜시아렌탈샵 안내', 'alpensia/'], ['알펜시아 렌탈 이용법', 'blog/alpensia-rental-shop/']]],
   ].map(([t, s, li, links]) => `<article class="shop-card reveal"><h3>${t} <small>${s}</small></h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul><p class="shop-links">${links.map(([lt, h], i) => `<a class="btn ${i ? 'btn-line' : 'btn-red'} btn-sm" href="${u(h)}">${lt}</a>`).join('')}</p></article>`).join(''); })()}</div>
 </div></section>
@@ -227,7 +227,7 @@ export function about(u) {
   return subHead(u, { eyebrow: 'ABOUT', title: '소개', lead: ABOUT.lead, bg: 'scene/lineup.webp', crumbs: [['뽀드득 안내', 'about/'], ['소개']] })
     + subTabs(u, [['소개', 'about/'], ['오시는 길', 'location/'], ['공지사항', 'notice/'], ['자주 묻는 질문', 'faq/']], 'about/')
     + `<section class="sec"><div class="wrap narrow">
-  ${answer('뽀드득은 어떤 곳인가요?', `<strong>뽀드득은 강원 평창군 대관령면 올림픽로 238, 용평리조트(모나 용평)·용평스키장과 알펜시아 스키장 인근에 있는 스키·스노보드 렌탈샵입니다.</strong> 25/26 시즌 겨울바라기에서 뽀드득으로 새롭게 단장했습니다.`)}
+  ${answer('뽀드득은 어떤 곳인가요?', `<strong>뽀드득은 강원 평창군 대관령면 올림픽로 238, 용평리조트(모나 용평)·용평스키장과 알펜시아 스키장 인근에 있는 스키·스노보드 렌탈샵입니다.</strong> 겨울바라기 AC가 운영하며, 25/26 시즌에 겨울바라기에서 뽀드득으로 이름을 바꿨습니다. 네이버 지도와 카카오맵에는 「용평스키장렌탈샵 뽀드득」, 「뽀드득 렌탈샵」으로 등록되어 있습니다.`)}
   <div class="reveal">${aboutPoints()}</div>
   <div class="prose reveal">${ABOUT.paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
 </div></section>` + ctaBand(u);
@@ -280,7 +280,7 @@ export function secondhand(u) {
 }
 
 // ── 요금안내 ──
-const rateTabs = [['리프트 요금', 'rates/lift/'], ['렌탈 요금', 'rates/rental/'], ['알펜시아렌탈샵', 'alpensia/']];
+const rateTabs = [['리프트 요금', 'rates/lift/'], ['렌탈 요금', 'rates/rental/'], ['용평스키장 안내', 'yongpyong/'], ['알펜시아렌탈샵', 'alpensia/']];
 export function lift(u) {
   const Y = LIFT.find(l => l.id === 'yongpyong') || LIFT[0];
   return subHead(u, { eyebrow: 'LIFT', title: '리프트 요금', lead: `${SITE.season} 용평·알펜시아 리프트권 — 이용 1일 전까지 예약 시 특별할인가`, bg: 'scene/lineup.webp', crumbs: [['요금안내', 'rates/lift/'], ['리프트 요금']] })
@@ -359,6 +359,46 @@ export function alpensiaShop(u, posts = []) {
 </div></section>
 <section class="sec sec-tint"><div class="wrap narrow"><h2 class="h3">알펜시아렌탈샵 자주 묻는 질문</h2>${faqList(FAQ.filter(f => f.pages.includes('alpensia')), true)}</div></section>
 ${posts.length ? `<section class="sec"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">알펜시아 이용 안내 글</h2><div class="pgrid">${posts.slice(0, 6).map(r => postCard(u, r)).join('')}</div></div></section>` : ''}` + ctaBand(u);
+}
+
+// ── 용평스키장 이용 안내(검색어 「용평스키장」) — 스키장 정보는 YP_SKI(공식 홈페이지), 요금은 RENTALS·LIFT 데이터 그대로 ──
+export function yongpyongSki(u, posts = []) {
+  const R = RENTALS.find(r => r.id === 'yongpyong') || RENTALS[0], Y = LIFT.find(l => l.id === 'yongpyong') || LIFT[0], yp = RESORTS.find(r => r.id === 'yongpyong') || {};
+  const fee = ([k, re]) => { const p = rp(R.data, k, re, 0); return p ? won(p[1]) : '문의'; }, gname = ([k, re]) => (R.data.groups.find(g => g.key === k)?.items.find(x => re.test(x.name)) || {}).name || '';
+  const seasonTxt = Y.seasons.map((s, i) => `${s} ${won(Y.rows[0].adult[i][1])}`).join(' · ');
+  const cases = [
+    ['스키가 처음이에요', '옐로우와 뉴옐로우에서 시작합니다. 초급자 장비에 헬멧과 보호대를 더하고, 오전에 1:1이나 2:1 강습을 받은 뒤 남은 시간에 연습하시면 됩니다.', '처음 타는 날 순서', 'blog/ski-first-time-yongpyong/'],
+    ['아이와 함께 가요', '아이는 발 사이즈와 키를 미리 알려 주시면 맞는 장비를 준비합니다. 4시간권으로 짧게 타고 쉬는 일정이 무난합니다.', '가족 여행 준비', 'blog/family-ski-trip-yongpyong/'],
+    ['당일로 다녀와요', '오전에 도착하면 6시간권이나 8시간권, 점심 이후에 도착하면 4시간권을 먼저 살펴보세요. 16:30~18:00에는 슬로프가 닫힙니다.', '당일 일정별 이용권', 'blog/yongpyong-day-trip/'],
+    ['저녁에 타고 싶어요', '정설이 끝나는 18:00부터 22:00까지 탈 수 있습니다. 장비 받는 시간과 반납 시간은 예약하실 때 함께 정합니다.', '야간 스키 시간', 'blog/yongpyong-night-ski/'],
+  ];
+  return subHead(u, { eyebrow: 'YONGPYONG SKI', title: '용평스키장 이용 안내', lead: `실력별 슬로프와 운영시간, 이용권, 장비 렌탈까지 ${SITE.season} 기준으로 정리했습니다`, bg: 'scene/lineup.webp', crumbs: [['요금안내', 'rates/lift/'], ['용평스키장 안내']] })
+    + subTabs(u, rateTabs, 'yongpyong/')
+    + `<section class="sec"><div class="wrap">
+  ${answer('용평스키장은 몇 시에 열고, 초보자는 어디서 타나요?', `<strong>용평스키장(모나용평)은 ${esc(YP_SKI.open)} 운영하고, 정설시간인 ${esc(yp.grooming || '')}에는 슬로프를 쓸 수 없습니다.</strong> 슬로프는 모두 ${YP_SKI.slopes}면이며 초급은 옐로우와 뉴옐로우, 초중급은 메가그린과 핑크입니다. 장비는 스키장까지 차로 약 5분인 용평렌탈샵 뽀드득에서 초급자 기준 4시간권 예약할인가 ${fee(['gear', /초급/])}부터 빌리실 수 있습니다.`)}
+  <ul class="facts alp-facts reveal">
+    <li><b>위치</b>${esc(YP_SKI.address)}</li>
+    <li><b>운영시간</b>${esc(YP_SKI.open)} · 정설 ${esc(yp.grooming || '')}</li>
+    <li><b>슬로프</b>${YP_SKI.slopes}면 · 리프트 ${YP_SKI.lifts}기(관광케이블카 포함)</li>
+    <li><b>리프트권</b>4시간권 대인 정상가 ${won(Y.rows[0].adult[0][0])} · 뽀드득 1일 전 예약 ${esc(seasonTxt)}</li>
+    <li><b>렌탈샵</b>뽀드득에서 스키장까지 차로 약 5분 · <a href="${SITE.phoneHref}">${SITE.phone}</a></li>
+  </ul>
+  <h2 class="h3">용평스키장 실력별 슬로프와 맞는 장비</h2>
+  <div class="tbl-wrap reveal"><table class="tbl tbl-time tbl-slope"><caption>난이도별 슬로프와 뽀드득 장비 등급(4시간권 예약할인가)</caption><thead><tr><th scope="col">난이도</th><th scope="col">슬로프(길이)</th><th scope="col">맞는 장비</th></tr></thead><tbody>
+  ${YP_SKI.levels.map(l => `<tr><th scope="row">${esc(l.lv)}</th><td>${esc(l.names)}</td><td>${esc(gname(l.gear))} <b>${fee(l.gear)}</b></td></tr>`).join('')}</tbody></table></div>
+  <p class="note">슬로프 난이도와 길이는 모나용평 공식 제원이고, 장비 등급은 뽀드득의 권장입니다. 이 밖에 터레인파크인 드래곤파크(500m)가 있습니다. 개방하는 슬로프는 날씨와 설질에 따라 달라집니다.</p>
+  <h2 class="h3">4시간권·6시간권·8시간권, 무엇을 고르면 되나요?</h2>
+  <div class="prose reveal"><p>이용 시간은 리프트 게이트를 처음 통과한 때부터 계산됩니다. 정설시간과 겹치면 1시간 30분이 자동으로 연장되고, 18시 이후에는 게이트를 통과하지 않아도 시간이 줄어듭니다.</p><p>몇 시에 도착하는지를 먼저 정하고 이용권을 고르시면 됩니다. 오후 늦게 시작하면 8시간권을 사도 폐장인 22:00까지만 탈 수 있습니다.</p></div>
+  <div class="rate-block reveal" id="yongpyong-lift"><h3 class="h4">${esc(Y.title)} <span class="cond">${esc(Y.cond || '')} 특별할인</span></h3><div class="only-pc">${liftTable(Y)}</div><div class="only-m">${liftCards(Y)}</div></div>
+  <h2 class="h3">이런 분은 이렇게 준비하세요</h2>
+  <div class="guide-grid">${cases.map(([t, d, lt, h]) => `<article class="guide-it reveal"><h3>${t}</h3><p>${d}</p><a class="link-more" href="${u(h)}">${lt} ${ICON.arrow}</a></article>`).join('')}</div>
+  <h2 class="h3">용평스키장 렌탈, 리조트 밖에서 빌려도 되나요?</h2>
+  <div class="prose reveal"><p>네. 뽀드득처럼 스키장 가까이에 있는 렌탈샵에서 장비와 스키복을 입고 출발하셔도 됩니다. 자가용으로 오시는 분은 매장에 들러 장비를 맞춘 뒤 약 5분만 더 가시면 됩니다.</p><p>리조트 안에 묵으면서 차 없이 움직이신다면 오가는 시간이 더 들 수 있습니다. 이럴 때는 예약 전에 ${SITE.phone}로 이동 방법을 먼저 상의해 주세요.</p></div>
+  <p class="btn-row"><a class="btn btn-red" href="${u('reserve/')}">${ICON.cal}용평 렌탈 예약신청하기</a><a class="btn btn-line" href="${u('rates/rental/')}#yongpyong">용평 렌탈 요금표</a><a class="btn btn-line" href="${u('location/')}">뽀드득 오시는 길</a></p>
+  <p class="note">이 페이지는 용평스키장 근처 렌탈샵 뽀드득이 정리한 안내이며 모나용평 공식 홈페이지가 아닙니다. 확인일 ${esc(YP_SKI.asof.replace(/-/g, '.'))}. 공식 자료: ${YP_SKI.src.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</p>
+</div></section>
+<section class="sec sec-tint"><div class="wrap narrow"><h2 class="h3">용평스키장 자주 묻는 질문</h2>${faqList(FAQ.filter(f => f.pages.includes('yongpyong')), true)}</div></section>
+${posts.length ? `<section class="sec"><div class="wrap"><h2 class="h3" style="margin-bottom:20px">용평스키장 이용 안내 글</h2><div class="pgrid">${posts.slice(0, 6).map(r => postCard(u, r)).join('')}</div></div></section>` : ''}` + ctaBand(u);
 }
 
 // ── 숙박안내 ──
