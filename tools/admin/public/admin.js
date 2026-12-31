@@ -573,7 +573,7 @@
       <label class="fld"><span>제목</span><input class="in" data-k="title" value="${h(p.title)}" maxlength="40" placeholder="예: 26/27 시즌 사전 예약 오픈"></label>
       <label class="fld"><span>내용</span><textarea class="in" data-k="body" maxlength="300" placeholder="예: 리프트권 사전 예약 시 최대 50% 할인">${h(p.body)}</textarea></label>
       <div class="fld"><span>사진 <small>선택 · 정사각형 또는 세로(4:5) · 권장 800×1000px · 글씨가 있으면 가운데에</small></span><div style="display:flex;gap:8px"><button class="btn sm" data-pic>${ico('cam')}${p.img ? '사진 바꾸기' : '사진 올리기'}</button>${p.img ? '<button class="btn sm ghost danger" data-nopic>사진 빼기</button>' : ''}</div></div>
-      <div class="grid2"><label class="fld"><span>버튼 연결 주소 <small>선택</small></span><input class="in" data-k="link" value="${h(p.link)}" placeholder="/reserve/ 또는 https://…"></label><label class="fld"><span>버튼 글자</span><input class="in" data-k="linkText" value="${h(p.linkText)}" placeholder="예약신청하기"></label></div>
+      <div class="grid2"><label class="fld"><span>버튼 연결 주소 <small>선택</small></span><input class="in" data-k="link" value="${h(p.link)}" placeholder="/reserve/ 또는 https://…"></label><label class="fld"><span>버튼 글자</span><input class="in" data-k="linkText" value="${h(p.linkText)}" placeholder="예약상담신청하기"></label></div>
       <div class="grid2"><label class="fld"><span>시작일 <small>비우면 바로</small></span><input class="in" type="date" data-k="from" value="${h(p.from)}"></label><label class="fld"><span>종료일 <small>비우면 계속</small></span><input class="in" type="date" data-k="to" value="${h(p.to)}"></label></div></div></section>
       <section class="card"><h2>미리보기</h2><p class="h-sub">홈페이지에서는 왼쪽 위(휴대폰은 아래쪽)에 뜹니다.</p><div id="pv">${prev()}</div></section></div>
       <div class="savebar"><button class="btn pri" data-save>저장하고 홈페이지에 반영</button><span class="dirty" hidden>저장하지 않은 변경이 있습니다</span></div>`;
@@ -625,7 +625,7 @@
   }
 
   // ── 접속 통계
-  const PAGE_NAMES = { '/': '메인', '/about/': '소개', '/location/': '오시는 길', '/notice/': '공지사항', '/faq/': '자주 묻는 질문', '/gallery/': '갤러리', '/secondhand/': '중고장터', '/rates/lift/': '리프트 요금', '/rates/rental/': '렌탈 요금', '/stay/tower/': '타워 콘도', '/stay/villa/': '빌라 콘도', '/stay/greenpia/': '그린피아 콘도', '/lesson/': '강습 요금', '/lesson/program/': '강습 프로그램', '/lesson/instructors/': '강사진', '/reserve/': '예약신청하기', '/quote/': '견적문의', '/privacy/': '개인정보처리방침' };
+  const PAGE_NAMES = { '/': '메인', '/about/': '소개', '/location/': '오시는 길', '/notice/': '공지사항', '/faq/': '자주 묻는 질문', '/gallery/': '갤러리', '/secondhand/': '중고장터', '/rates/lift/': '리프트 요금', '/rates/rental/': '렌탈 요금', '/stay/tower/': '타워 콘도', '/stay/villa/': '빌라 콘도', '/stay/greenpia/': '그린피아 콘도', '/lesson/': '강습 요금', '/lesson/program/': '강습 프로그램', '/lesson/instructors/': '강사진', '/reserve/': '예약상담신청하기', '/quote/': '견적문의', '/privacy/': '개인정보처리방침' };
   const EV_NAMES = { call_click: '전화 버튼', sms_click: '문자 버튼', map_click: '지도 열기', quick_open: '바로 문의 열기', post_cta: '글 중간 예약 안내' };
   async function stats() {
     const days = +qs().get('d') || 30;

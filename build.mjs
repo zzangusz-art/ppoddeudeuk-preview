@@ -162,8 +162,8 @@ emit({ out: 'lesson/instructors/index.html', section: 'lesson', pri: '0.4', crum
   body: u => P.instructors(u) });
 
 // ── 견적·예약 ──
-emit({ out: 'reserve/index.html', section: 'reserve', pri: '0.8', crumbs: [['홈', ''], ['예약신청하기', 'reserve/']], faq: faqOf('reserve'),
-  title: '예약신청하기 — 용평·알펜시아 렌탈·강습 | 뽀드득', description: '이용날짜·스키장·이용타임을 고르고 스키·보드 장비, 의류, 강습을 함께 예약하세요. 리프트권 할인은 이용 1일 전까지 예약.',
+emit({ out: 'reserve/index.html', section: 'reserve', pri: '0.8', crumbs: [['홈', ''], ['예약상담신청하기', 'reserve/']], faq: faqOf('reserve'),
+  title: '예약상담신청하기 — 용평·알펜시아 렌탈·강습 | 뽀드득', description: '이용날짜·스키장·이용타임을 고르고 스키·보드 장비, 의류, 강습을 함께 예약하세요. 리프트권 할인은 이용 1일 전까지 예약.',
   body: u => P.book(u, 'reserve') });
 emit({ out: 'quote/index.html', section: 'quote', pri: '0.7', crumbs: [['홈', ''], ['견적문의', 'quote/']], faq: faqOf('reserve'),
   title: '견적문의 — 렌탈·강습·리프트권 | 뽀드득', description: '가족·단체 렌탈, 리프트권, 강습 견적을 한 번에 받아 보세요. 날짜·스키장·필요한 장비만 알려 주시면 안내드립니다.',
@@ -224,7 +224,7 @@ ${STAY.map(s => `- ${s.name}: ${s.types.flatMap(t => t.rooms.map(r => `${r[1]} $
 ${KEYWORDS.map(([k, h]) => `- ${k}: ${SITE.url}${h}`).join('\n')}
 
 ## 주요 페이지
-- [홈](${SITE.url}) · [리프트 요금](${SITE.url}rates/lift/) · [렌탈 요금](${SITE.url}rates/rental/) · [강습 요금](${SITE.url}lesson/) · [강습 프로그램](${SITE.url}lesson/program/) · [예약신청하기](${SITE.url}reserve/) · [견적문의](${SITE.url}quote/) · [오시는 길](${SITE.url}location/) · [자주 묻는 질문](${SITE.url}faq/)
+- [홈](${SITE.url}) · [리프트 요금](${SITE.url}rates/lift/) · [렌탈 요금](${SITE.url}rates/rental/) · [강습 요금](${SITE.url}lesson/) · [강습 프로그램](${SITE.url}lesson/program/) · [예약상담신청하기](${SITE.url}reserve/) · [견적문의](${SITE.url}quote/) · [오시는 길](${SITE.url}location/) · [자주 묻는 질문](${SITE.url}faq/)
 
 ## 자주 묻는 질문
 ${FAQ.map(f => `### ${f.q}\n${f.a}`).join('\n\n')}

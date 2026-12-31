@@ -854,3 +854,9 @@ br.br-pc{display:none}@media (min-width:761px){br.br-pc{display:inline}}
 @media (max-width:760px){.guide-grid{grid-template-columns:1fr;gap:14px}.guide-it{padding:20px}.guide-it h3{font-size:18px}.ft-links{flex-wrap:wrap}}
 
 .tbl-slope th[scope="row"]{white-space:nowrap}
+/* 「예약상담신청하기」 두 글자 늘어난 만큼: PC 메뉴 간격을 줄여 로고 폭 유지, 좁은 휴대폰 하단 바는 한 줄 유지 */
+.logo{flex-shrink:0}
+@media (min-width:1240px) and (max-width:1519px){.gnb{--gp:clamp(9px,calc((100vw - 1080px) / 16),1.3vw)}.gnb>ul{gap:0}.gnb-link{font-size:17px;padding:0 var(--gp)}.gnb-link::after{left:var(--gp);right:var(--gp)}.gnb-sub{left:var(--gp)}}
+@media (min-width:1600px) and (max-width:1719px){.gnb{--gp:19px}.gnb>ul{gap:0}.gnb-link{padding:0 var(--gp)}.gnb-link::after{left:var(--gp);right:var(--gp)}.gnb-sub{left:var(--gp)}}
+.mbar a.is-main span{white-space:nowrap}
+@media (max-width:400px){.mbar{grid-template-columns:repeat(3,1fr) 1.35fr}.mbar a.is-main{letter-spacing:-.04em}}
